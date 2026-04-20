@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Price Automation - Smart Pricing Intelligence</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            padding: 2.5rem;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .select-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .select-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .select-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .select-group select {
+            border-color: #334155;
+        }
+
+        .select-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .continue-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #94a3b8;
+        }
+
+        .continue-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] nav {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .theme-toggle,
+        .language-switcher {
+            padding: 0.35rem 0.7rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle {
+            font-size: 1.1rem;
+            padding: 0.35rem 0.6rem;
+        }
+
+        .theme-toggle:hover,
+        .language-switcher:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero {
+            padding: 100px 1.2rem 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: white;
+            color: #6366f1;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .trust-badges {
+            margin-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+
+        section {
+            padding: 50px 1.2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.7rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .waitlist {
+            background: var(--bg-secondary);
+        }
+
+        .waitlist-form {
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            padding: 2.2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .success-message {
+            display: none;
+            padding: 1rem;
+            background: #10b981;
+            color: white;
+            border-radius: 10px;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 1.8rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.6rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .pricing {
+            background: var(--bg-secondary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-primary);
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.7rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.3rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bg-secondary);
+            font-size: 0.8rem;
+        }
+
+        .pricing-features li:before {
+            content: '\2713';
+            color: var(--primary);
+            font-weight: 700;
+            margin-right: 0.4rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-secondary);
+            padding: 1.6rem;
+            border-radius: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            font-size: 0.8rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .faq {
+            background: var(--bg-secondary);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-primary);
+            margin-bottom: 0.7rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-secondary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1rem 1rem;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 2.2rem 1.2rem 0.8rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.3rem;
+            margin-bottom: 1.3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 999;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .features-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .sticky-cta {
+                bottom: 12px;
+                right: 12px;
+                padding: 0.7rem 1.3rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="modal-overlay" id="languageModal">
+        <div class="modal-content">
+            <h2 data-i18n="modal-title">🌍 Welcome to AI Price Automation</h2>
+            <p data-i18n="modal_subtitle">Please select your preferences to continue</p>
+
+            <div class="select-group">
+                <label data-i18n="modal_language">Language</label>
+                <select id="languageSelect">
+                    <option value="" data-i18n="choose_language">Choose a language</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label>Country</label>
+                <select id="countrySelect">
+                    <option value="">Choose a country</option>
+                    <option value="us">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="ng">Nigeria</option>
+                    <option value="de">Germany</option>
+                    <option value="fr">France</option>
+                </select>
+            </div>
+
+            <button type="button" class="continue-btn" id="continueBtn" disabled>Continue to Website</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="javascript:void(0)" class="logo">🤖 AI Price Automation</a>
+            <ul class="nav-links">
+                <li><a href="javascript:void(0)" data-scroll="features" data-i18n="nav_product">Product</a></li>
+                <li><a href="javascript:void(0)" data-scroll="pricing" data-i18n="nav_pricing">Pricing</a></li>
+                <li><a href="javascript:void(0)" data-scroll="testimonials"
+                        data-i18n="nav_testimonials">Testimonials</a></li>
+                <li><a href="javascript:void(0)" data-scroll="about" data-i18n="nav_about">About</a></li>
+                <li><a href="javascript:void(0)" class="cta-btn" style="padding: 0.5rem 1.1rem;"
+                        data-i18n="nav_login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="language-switcher" id="langSwitcher">🌐 EN | US</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1 data-i18n="hero_title">AI-Powered Pricing Automation</h1>
+
+            <p data-i18n="hero_subtitle">
+                Track competitors in real-time. Get smart pricing suggestions. Stay ahead with AI.
+            </p>
+
+
+            <!-- <h1>AI-Powered Pricing Automation</h1>
+            <p>Track competitors in real-time. Get smart pricing suggestions. Stay ahead with AI.</p> -->
+            <a href="javascript:void(0)" data-scroll="waitlist" class="cta-btn" data-i18n="hero_cta" ...>Join the
+                Waitlist</a>
+
+            <div class="trust-badges">
+                <div class="badge" data-i18n="badge_gdpr">🔒 GDPR Compliant</div>
+                <div class="badge" data-i18n="badge_secure">✓ Secure & Private</div>
+                <div class="badge" data-i18n="badge_users">⭐ Used by 1,000+ Stores</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="waitlist" class="waitlist">
+        <h2 class="section-title" data-i18n="waitlist_title">Join Our Exclusive Waitlist</h2>
+        <div class="waitlist-form">
+            <form id="waitlistForm">
+                <div class="form-group">
+                    <label data-i18n="waitlist_name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="waitlist_email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="waitlist_store">Store Type *</label>
+                    <select id="storeType" name="storeType" required>
+                        <option value="">Select your platform</option>
+                        <option value="shopify">Shopify</option>
+                        <option value="woocommerce">WooCommerce</option>
+                        <option value="magento">Magento</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="waitlist_url">Store URL (Optional)</label>
+                    <input type="url" id="storeUrl" name="storeUrl" placeholder="https://yourstore.com">
+                </div>
+
+                <button data-i18n="waitlist_button" type="submit" class="submit-btn">Join Waitlist</button>
+                <div class="success-message" id="successMessage">
+                    🎉 You are on the list! Check your email for updates.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 data-i18n="feature_title" class="section-title">Powerful Features for Smart Pricing</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 data-i18n="feature_1_title">Competitor Monitoring</h3>
+                <p data-i18n="feature_1_desc">Track competitor prices in real-time across multiple platforms
+                    automatically.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="features-icon">💡</div>
+                <h3 data-i18n="feature_2_title">Smart Suggestions</h3>
+                <p data-i18n="feature_2_desc">AI-powered pricing recommendations based on market trends and
+                    competition.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📧</div>
+                <h3 data-i18n="feature_3_title">Instant Alerts</h3>
+                <p data-i18n="feature_3_desc">Get notified via email or SMS when competitors change their prices.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 data-i18n="feature_4_title">Analytics Dashboard</h3>
+                <p data-i18n="feature_4_desc">Beautiful, intuitive dashboard with actionable insights at a glance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2 data-i18n="pricing_title" class="section-title">Simple, Transparent Pricing</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 data-i18n="basic">Basic</h3>
+                <div class="price"><span class="currency">$</span><span class="price-basic">29</span><span
+                        style="font-size: 0.9rem;">/mo</span></div>
+                <ul class="pricing-features">
+                    <li data-i18n="basic_feat_1">Up to 50 products</li>
+                    <li data-i18n="basic_feat_2">5 competitors per product</li>
+                    <li data-i18n="basic_feat_3">Email alerts</li>
+                    <li data-i18n="basic_feat_4">Basic analytics</li>
+                    <li data-i18n="basic_feat_5">24/7 support</li>
+                </ul>
+                <a href="javascript:void(0)" data-scroll="waitlist" class="cta-btn">Get Started</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <h3 data-i18n="premium">Premium</h3>
+                <div class="price"><span class="currency">$</span><span class="price-premium">50</span><span
+                        style="font-size: 0.9rem;">/mo</span></div>
+                <ul class="pricing-features">
+                    <li data-i18n="basic_feat_1">Unlimited products</li>
+                    <li data-i18n="basic_feat_2">Unlimited competitors</li>
+                    <li data-i18n="basic_feat_3">Email & SMS alerts</li>
+                    <li data-i18n="basic_feat_4">Advanced analytics</li>
+                    <li data-i18n="basic_feat_5">Priority support</li>
+                    <li data-i18n="basic_feat_6">API access</li>
+                </ul>
+                <a href="javascript:void(0)" data-scroll="waitlist" class="cta-btn">Get Started</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3 data-i18n="enterprise">Enterprise</h3>
+                <div class="price"><span class="currency">$</span><span class="price-Enterprise">80</span><span
+                        style="font-size: 0.9rem;">/mo</span></div>
+                <ul class="pricing-features">
+                    <li data-i18n="basic_feat_1">Everything in Premium</li>
+                    <li data-i18n="basic_feat_2">Custom integrations</li>
+                    <li data-i18n="basic_feat_3">Dedicated account manager</li>
+                    <li data-i18n="basic_feat_4">White-label option</li>
+                    <li data-i18n="basic_feat_5">SLA guarantee</li>
+                </ul>
+                <a href="javascript:void(0)" data-scroll="waitlist" class="cta-btn">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 data-i18n="testimonials_title" class="section-title">Loved by E-commerce Businesses Worldwide</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">SA</div>
+                <p class="testimonial-text" data-i18n="testimonials_1_text">AI PriceAutomation helped us increase our
+                    profit margins by 23% in just 3
+                    months.
+                    The automated alerts are a game-changer!</p>
+                <p class="testimonial-author" data-i18n="testimonials_1_author">Sarah Anderson - CEO, TechGadgets Store
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">MK</div>
+                <p class="testimonial-text" data-i18n="testimonials_2_text">Finally, a pricing tool that actually works!
+                    We are staying competitive
+                    without constantly monitoring competitors manually.</p>
+                <p class="testimonial-author" data-i18n="testimonials_2_author">Michael Kim - Founder, FashionHub</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">LO</div>
+                <p class="testimonial-text" data-i18n="testimonials_3_text">The smart pricing suggestions are incredibly
+                    accurate. It is like having a
+                    pricing analyst on our team 24/7.</p>
+                <p class="testimonial-author" data-i18n="testimonials_3_author">Lisa Okonkwo - Operations Manager,
+                    HomeDecor Plus</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 data-i18n="mission_title" class="section-title">Our Mission</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p data-i18n="mission_p1" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.3rem;">We
+                built PriceGuard
+                because we understand the struggle of managing competitive pricing in the fast-paced e-commerce world.
+            </p>
+            <p data-i18n="mission_p2" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.8rem;">
+                Our mission is to
+                democratize pricing intelligence for businesses of all sizes.</p>
+            <div
+                style="padding: 1.6rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                <h3 data-i18n="mission_badge" style="font-size: 1.3rem; margin-bottom: 0.7rem;">🌍 Made in Nigeria for
+                    the World</h3>
+                <p style="font-size: 0.9rem;">Built with innovation, powered by global ambition.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2 data-i18n="faq_title" class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-i18n="faq_q1">How does PriceAutomation track competitor prices?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" data-i18n="faq_a1">
+                    PriceAutomation uses advanced web scraping technology and API integrations to monitor competitor
+                    prices
+                    across multiple platforms in real-time.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-i18n="faq_q2">Is my data secure and private?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" data-i18n="faq_a2">
+                    Absolutely! We take security seriously. All data is encrypted in transit and at rest. We are GDPR
+                    compliant.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-i18n="faq_q3">Which platforms do you support?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" data-i18n="faq_a3">
+                    We currently support Shopify, WooCommerce, Magento, and custom e-commerce platforms.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-i18n="faq_q4">Can I cancel anytime?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer" data-i18n="faq_a4">
+                    Yes! We offer flexible monthly subscriptions with no long-term contracts.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="javascript:void(0)" data-scroll="features">Product</a>
+            <a href="javascript:void(0)" data-scroll="pricing">Pricing</a>
+            <a href="javascript:void(0)" data-scroll="about">About</a>
+            <a href="javascript:void(0)">Terms</a>
+            <a href="javascript:void(0)">Privacy</a>
+            <a href="javascript:void(0)">Contact</a>
+        </div>
+
+        <div class="social-links">
+            <div class="social-icon">📘</div>
+            <div class="social-icon">🐦</div>
+            <div class="social-icon">💼</div>
+            <div class="social-icon">📷</div>
+        </div>
+
+        <p style="font-size: 0.8rem;">&copy; 2024 AI Price Automation. All rights reserved.</p>
+        <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--primary); font-weight: 600;">Made with ❤️ by
+            Joseph Moses from Nigeria 🇳🇬</p>
+    </footer>
+
+    <div class="sticky-cta" id="stickyCta" data-i18n="sticky_cta">🚀 Join Waitlist</div>
+
+    <script>
+        emailjs.init('YOUR_PUBLIC_KEY');
+
+        const currencyMap = {
+            us: { symbol: '$', rate: 1 },
+            uk: { symbol: '£', rate: 0.79 },
+            ng: { symbol: '₦', rate: 1650 },
+            de: { symbol: '€', rate: 0.92 },
+            fr: { symbol: '€', rate: 0.92 }
+        };
+
+
+        let currentCountry = 'us';
+
+        function smoothScrollTo(targetId) {
+            const target = document.getElementById(targetId);
+            if (target) {
+                const navHeight = 60;
+                const targetPosition = target.offsetTop - navHeight;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function updatePricing() {
+            const currency = currencyMap[currentCountry];
+            if (!currency) return;
+
+            document.querySelectorAll('.currency').forEach(function (el) {
+                el.textContent = currency.symbol;
+            });
+
+            const basicPrice = document.querySelector('.price-basic');
+            if (basicPrice) {
+                basicPrice.textContent = Math.round(29 * currency.rate);
+            }
+
+            const premiumPrice = document.querySelector('.price-premium');
+            if (premiumPrice) {
+                premiumPrice.textContent = Math.round(50 * currency.rate);
+            }
+
+
+            const Enterpriseprice = document.querySelector('.price-Enterprise');
+            if (Enterpriseprice) {
+                Enterpriseprice.textContent = Math.round(80 * currency.rate);
+            }
+        }
+
+
+        const translations = {
+            en: {
+                hero_title: "AI-Powered Pricing Automation",
+                hero_subtitle: "Track competitors in real-time. Get smart pricing suggestions. Stay ahead with AI.",
+                hero_cta: "Join the Waitlist",
+
+                waitlist_title: "Join Our Exclusive Waitlist",
+                waitlist_name: "Full Name *",
+                waitlist_email: "Email Address *",
+                waitlist_store: "Store Type *",
+                waitlist_url: "Store URL (Optional)",
+                waitlist_button: "Join Waitlist",
+
+                feature_title: "Powerful Features for Smart Pricing",
+                feature_1_title: "Competitor Monitoring",
+                feature_1_desc: "Track competitor prices in real-time across multiple platforms automatically.",
+                feature_2_title: "Smart Suggestions",
+                feature_2_desc: "AI-powered pricing recommendations based on market trends and competition.",
+                feature_3_title: "Instant Alerts",
+                feature_3_desc: "Get notified via email or SMS when competitors change their prices.",
+                feature_4_title: "Analytics Dashboard",
+                feature_4_desc: "Beautiful, intuitive dashboard with actionable insights at a glance.",
+
+                pricing_title: "Simple, Transparent Pricing",
+                basic: "Basic",
+                premium: "Premium",
+                enterprise: "Enterprise",
+
+                testimonials_title: "Loved by E-commerce Businesses Worldwide",
+
+                mission_title: "Our Mission",
+
+                faq_title: "Frequently Asked Questions",
+
+                sticky_cta: "🚀 Join Waitlist"
+            },
+
+            fr: {
+                hero_title: "Automatisation des prix par IA",
+                hero_subtitle: "Surveillez les concurrents en temps réel et obtenez des recommandations intelligentes.",
+                hero_cta: "Rejoindre la liste d’attente",
+
+                waitlist_title: "Rejoignez notre liste d’attente exclusive",
+                waitlist_name: "Nom complet *",
+                waitlist_email: "Adresse e-mail *",
+                waitlist_store: "Type de boutique *",
+                waitlist_url: "URL de la boutique (optionnel)",
+                waitlist_button: "Rejoindre",
+
+                feature_title: "Fonctionnalités puissantes pour une tarification intelligente",
+                feature_1_title: "Surveillance des concurrents",
+                feature_1_desc: "Suivi automatique des prix des concurrents en temps réel.",
+                feature_2_title: "Suggestions intelligentes",
+                feature_2_desc: "Recommandations de prix basées sur l’IA.",
+                feature_3_title: "Alertes instantanées",
+                feature_3_desc: "Recevez des alertes lorsque les prix changent.",
+                feature_4_title: "Tableau de bord analytique",
+                feature_4_desc: "Des analyses claires et exploitables.",
+
+                pricing_title: "Tarification simple et transparente",
+                basic: "Basique",
+                premium: "Premium",
+                enterprise: "Entreprise",
+
+                testimonials_title: "Adoré par les entreprises e-commerce",
+
+                mission_title: "Notre mission",
+
+                faq_title: "Questions fréquentes",
+
+                sticky_cta: "🚀 Rejoindre"
+            }
+        };
+
+
+        function applyLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(function (el) {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const languageModal = document.getElementById('languageModal');
+            const languageSelect = document.getElementById('languageSelect');
+            const countrySelect = document.getElementById('countrySelect');
+            const continueBtn = document.getElementById('continueBtn');
+            const langSwitcher = document.getElementById('langSwitcher');
+            const themeToggle = document.getElementById('themeToggle');
+
+            function checkSelections() {
+                continueBtn.disabled = !(languageSelect.value && countrySelect.value);
+            }
+
+            const savedLang = localStorage.getItem('selectedLanguage');
+            const savedCountry = localStorage.getItem('selectedCountry');
+            const savedTheme = localStorage.getItem('theme') || 'light';
+
+            if (savedLang) languageSelect.value = savedLang;
+            if (savedCountry) countrySelect.value = savedCountry;
+
+            checkSelections(); // ← THIS is what you were missing
+
+            languageSelect.addEventListener('change', checkSelections);
+            countrySelect.addEventListener('change', checkSelections);
+
+        });
+
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        if (savedLang && savedCountry) {
+            currentCountry = savedCountry;
+            languageModal.classList.add('hidden');
+            langSwitcher.textContent = '🌐 ' + savedLang.toUpperCase() + ' | ' + savedCountry.toUpperCase();
+            updatePricing();
+        }
+
+        function checkSelections() {
+            if (languageSelect.value !== '' && countrySelect.value !== '') {
+                continueBtn.disabled = false;
+            } else {
+                continueBtn.disabled = true;
+            }
+        }
+
+        languageSelect.addEventListener('change', function () {
+            checkSelections();
+        });
+
+        countrySelect.addEventListener('change', function () {
+            checkSelections();
+        });
+
+        if (savedLang) {
+            applyLanguage(savedLang);
+        }
+
+        continueBtn.addEventListener('click', function () {
+            const lang = languageSelect.value;
+            const country = countrySelect.value;
+
+            if (!lang || !country) return;
+
+            currentCountry = country;
+
+            localStorage.setItem('selectedLanguage', lang);
+            localStorage.setItem('selectedCountry', country);
+
+            applyLanguage(lang);
+            updatePricing();
+
+            langSwitcher.textContent =
+                '🌐 ' + lang.toUpperCase() + ' | ' + country.toUpperCase();
+
+            languageModal.classList.add('hidden');
+
+            if (savedLang && savedCountry) {
+                currentCountry = savedCountry;
+                languageModal.classList.add('hidden');
+                langSwitcher.textContent =
+                    '🌐 ' + savedLang.toUpperCase() + ' | ' + savedCountry.toUpperCase();
+
+                applyLanguage(savedLang);
+                updatePricing();
+
+                continueBtn.disabled = false; // ✅ IMPORTANT
+            }
+
+        });
+
+
+        langSwitcher.addEventListener('click', function () {
+            languageModal.classList.remove('hidden');
+        });
+
+        themeToggle.addEventListener('click', function () {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        const waitlistForm = document.getElementById('waitlistForm');
+        const successMessage = document.getElementById('successMessage');
+
+        waitlistForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const templateParams = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                storeType: document.getElementById('storeType').value,
+                storeUrl: document.getElementById('storeUrl').value || 'Not provided',
+                country: currentCountry
+            };
+
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function (response) {
+                    console.log('SUCCESS!', response.status);
+                    successMessage.style.display = 'block';
+                    waitlistForm.reset();
+                    setTimeout(function () {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }, function (error) {
+                    console.log('FAILED...', error);
+                    successMessage.style.display = 'block';
+                    successMessage.textContent = '✅ Thank you! We will contact you soon.';
+                    waitlistForm.reset();
+                    setTimeout(function () {
+                        successMessage.style.display = 'none';
+                        successMessage.textContent = '🎉 You are on the list! Check your email for updates.';
+                    }, 5000);
+                });
+        });
+
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(function (item) {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function () {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(function (faq) {
+                    faq.classList.remove('active');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-scroll]').forEach(function (element) {
+            element.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-scroll');
+                smoothScrollTo(targetId);
+            });
+        });
+
+        document.getElementById('stickyCta').addEventListener('click', function () {
+            smoothScrollTo('waitlist');
+        });
+
+    </script>
+</body>
+
+</html>

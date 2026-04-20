@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Price Intelligence</title>
+<style>
+  /* VARIABLES */
+  :root {
+    --bg: #f5f7fa;
+    --text: #1a1f2e;
+    --card: #fff;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-2: #06b6d4;
+    --shadow: 0 8px 30px rgba(0,0,0,0.15);
+    --glass: rgba(255,255,255,0.3);
+    --glass-2: rgba(255,255,255,0.1);
+  }
+
+  body.dark {
+    --bg: #1a1f2e;
+    --text: #e6eef8;
+    --card: #23283f;
+    --muted: #b0b8c1;
+    --accent: #4f46e5;
+    --accent-2: #06b6d4;
+    --shadow: 0 8px 30px rgba(0,0,0,0.5);
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.01);
+  }
+
+  body { margin:0; font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); transition: background 0.3s, color 0.3s; }
+  a { text-decoration:none; color: inherit; }
+
+  /* LANGUAGE / COUNTRY OVERLAY */
+  #selectorOverlay {
+    position:fixed; top:0; left:0; width:100%; height:100%; background: var(--bg); z-index:9999;
+    display:flex; justify-content:center; align-items:center; flex-direction:column; gap:20px;
+  }
+  #selectorOverlay select, #selectorOverlay button {
+    padding:12px 20px; font-size:16px; border-radius:8px; border:1px solid var(--muted);
+    outline:none;
+  }
+  #selectorOverlay button { cursor:pointer; background: var(--accent); color:#fff; border:none; transition: all 0.3s; }
+  #selectorOverlay button:hover { transform: translateY(-3px); }
+
+  /* THEME TOGGLE */
+  .theme-toggle { position: fixed; top: 20px; right: 20px; background: var(--glass); border: none; padding: 8px 12px; border-radius: 8px; cursor:pointer; z-index:999; color: var(--text); box-shadow: var(--shadow); }
+
+  /* CONTAINERS */
+  .container { max-width:1200px; margin:0 auto; padding:20px; }
+
+  /* HERO */
+  .hero { text-align:center; padding:80px 20px; }
+  .hero h1 { font-size:3rem; margin-bottom:20px; }
+  .hero p { font-size:1.25rem; margin-bottom:30px; color: var(--muted); }
+  .hero button { background: var(--accent); color:#fff; border:none; padding:14px 28px; font-size:1rem; border-radius:8px; cursor:pointer; transition: all 0.3s; }
+  .hero button:hover { transform: translateY(-4px); }
+
+  /* SECTIONS */
+  section { padding:60px 0; }
+  h2,h3 { margin-bottom:16px; }
+
+  /* CARDS */
+  .card { background: var(--card); padding:20px; border-radius:12px; box-shadow: var(--shadow); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .card:hover { transform: translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+
+  /* FADE-UP ANIMATION */
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+  .fade-up { opacity:0; animation:fadeUp 0.8s forwards; }
+
+  /* SECTION GRID */
+  .section-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+
+  /* ABOUT / MISSION / VISION */
+  #about .card { padding:24px; }
+
+  /* DEVICE / SKU DISPLAY */
+  .device { max-width:400px; margin:40px auto; border-radius:20px; overflow:hidden; box-shadow: var(--shadow); }
+  .device .top-bar { display:flex; align-items:center; padding:10px 15px; background: var(--glass); position:relative; }
+  .dot { width:12px;height:12px;border-radius:50%;margin-right:6px; }
+  .red{background:#ef4444;} .yellow{background:#facc15;} .green{background:#10b981;}
+  .device .screen { padding:20px; background: var(--card); }
+  .price-row { display:flex; justify-content:space-between; padding:12px; border-radius:8px; transition: all 0.25s ease; }
+  .price-row:hover { background: rgba(255,255,255,0.05); transform: translateX(3px); }
+  .title { font-weight:600; }
+  .price { font-weight:700; }
+
+  /* SOCIAL MEDIA CARD */
+  #socials .card { display:flex; justify-content:space-around; padding:20px; }
+  #socials a { display:inline-block; transition: transform 0.3s ease, color 0.3s ease; color: var(--accent); font-weight:700; }
+  #socials a:hover { transform: translateY(-5px) scale(1.1); color: var(--accent-2); }
+
+  /* FOOTER */
+  footer { text-align:center; padding:40px 20px; color: var(--muted); }
+  footer a { margin:0 6px; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- COUNTRY / LANGUAGE SELECTOR OVERLAY -->
+<div id="selectorOverlay">
+  <h2>Select Your Country & Language</h2>
+  <select id="countrySelect">
+    <option value="" disabled selected>Select Country</option>
+    <option value="US" data-currency="$">United States</option>
+    <option value="NG" data-currency="₦">Nigeria</option>
+    <option value="GB" data-currency="£">United Kingdom</option>
+    <option value="EU" data-currency="€">Europe</option>
+  </select>
+  <select id="languageSelect">
+    <option value="" disabled selected>Select Language</option>
+    <option value="en">English</option>
+    <option value="fr">French</option>
+    <option value="es">Spanish</option>
+    <option value="de">German</option>
+  </select>
+  <button onclick="enterSite()">Next</button>
+</div>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1 id="heroTitle">Global Price Intelligence</h1>
+  <p id="heroSubtitle">Track competitor prices effortlessly. Make smarter pricing decisions. Grow your store.</p>
+  <button id="waitlistBtn">Join Waitlist</button>
+</section>
+
+<!-- ABOUT / MISSION / VISION -->
+<section id="about">
+  <div class="section-grid">
+    <div class="card fade-up" style="grid-column:span 2;animation-delay:.05s">
+      <h2 id="aboutTitle">About Us</h2>
+      <p class="muted" id="aboutText">We are a small, focused team of e-commerce operators and engineers. Our goal is to eliminate manual labor of price monitoring so stores can focus on growth.</p>
+    </div>
+    <div class="card fade-up" style="animation-delay:.1s">
+      <h3 id="missionTitle">Mission</h3>
+      <p class="muted" id="missionText">Automate competitor price tracking for merchants worldwide.</p>
+    </div>
+    <div class="card fade-up" style="animation-delay:.15s">
+      <h3 id="visionTitle">Vision</h3>
+      <p class="muted" id="visionText">To become the global standard for competitive price intelligence — trusted by thousands of merchants.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKU / DEVICE CARD -->
+<div class="device fade-up" style="animation-delay:.2s">
+  <div class="top-bar">
+    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+    <div style="flex:1"></div>
+    <div class="muted" style="position:absolute;right:20px;top:8px;opacity:0.2;font-size:12px;font-weight:700" id="lastUpdated">Last Updated</div>
+  </div>
+  <div class="screen">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="price-row">
+        <div><div class="title" id="skuTitle">Running Shoes — SKU: RS-123</div><div class="muted" style="font-size:13px" id="storeLabel">Your store</div></div>
+        <div class="price" id="mockYourPrice">29.00</div>
+      </div>
+      <div class="price-row">
+        <div><div class="title" id="compATitle">Competitor A</div><div class="muted" style="font-size:13px" id="compALabel">shop-a.example</div></div>
+        <div class="price" id="compAPrice">27.99</div>
+      </div>
+      <div class="price-row">
+        <div><div class="title" id="compBTitle">Competitor B</div><div class="muted" style="font-size:13px" id="compBLabel">shop-b.example</div></div>
+        <div class="price" id="compBPrice">29.99</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL MEDIA CARD -->
+<section id="socials">
+  <div class="section-grid">
+    <div class="card fade-up" style="animation-delay:.25s">
+      <a href="#" id="whatsappLink" target="_blank">WhatsApp</a>
+      <a href="#" id="twitterLink">Twitter</a>
+      <a href="#" id="linkedinLink">LinkedIn</a>
+      <a href="#" id="instagramLink">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="#about" id="footerAbout">About</a> • <a href="#home" id="footerHome">Home</a> • <a href="#socials" id="footerSocials">Socials</a>
+  </div>
+  <div style="margin-top:12px">© <span id="year"></span> Global Price Intelligence — All rights reserved.</div>
+  <div style="margin-top:6px" class="muted" id="footerName">Made by Joseph Moses from Nigeria</div>
+</footer>
+
+<script>
+  // DARK / LIGHT TOGGLE
+  function toggleTheme(){ document.body.classList.toggle('dark'); }
+
+  // AUTO YEAR
+  document.getElementById('year').innerText = new Date().getFullYear();
+
+  // TRANSLATIONS FOR FULL PAGE
+  const translations = {
+    en:{
+      heroTitle:"Global Price Intelligence",
+      heroSubtitle:"Track competitor prices effortlessly. Make smarter pricing decisions. Grow your store.",
+      waitlistBtn:"Join Waitlist",
+      aboutTitle:"About Us",
+      aboutText:"We are a small, focused team of e-commerce operators and engineers. Our goal is to eliminate manual labor of price monitoring so stores can focus on growth.",
+      missionTitle:"Mission",
+      missionText:"Automate competitor price tracking for merchants worldwide.",
+      visionTitle:"Vision",
+      visionText:"To become the global standard for competitive price intelligence — trusted by thousands of merchants.",
+      lastUpdated:"Last Updated",
+      skuTitle:"Running Shoes — SKU: RS-123",
+      storeLabel:"Your store",
+      compATitle:"Competitor A",
+      compALabel:"shop-a.example",
+      compBTitle:"Competitor B",
+      compBLabel:"shop-b.example",
+      footerAbout:"About",
+      footerHome:"Home",
+      footerSocials:"Socials",
+      whatsappLabel:"WhatsApp",
+      twitterLabel:"Twitter",
+      linkedinLabel:"LinkedIn",
+      instagramLabel:"Instagram"
+    },
+    fr:{
+      heroTitle:"Intelligence Globale des Prix",
+      heroSubtitle:"Suivez facilement les prix des concurrents. Prenez de meilleures décisions de tarification. Développez votre boutique.",
+      waitlistBtn:"Rejoindre la liste d'attente",
+      aboutTitle:"À propos de nous",
+      aboutText:"Nous sommes une petite équipe d'opérateurs e-commerce et d'ingénieurs. Notre objectif est d'éliminer le travail manuel de suivi des prix afin que les magasins puissent se concentrer sur la croissance.",
+      missionTitle:"Mission",
+      missionText:"Automatiser le suivi des prix des concurrents pour les commerçants du monde entier.",
+      visionTitle:"Vision",
+      visionText:"Devenir la référence mondiale en matière d'intelligence sur les prix — fiable pour des milliers de commerçants.",
+      lastUpdated:"Dernière mise à jour",
+      skuTitle:"Chaussures de course — SKU: RS-123",
+      storeLabel:"Votre boutique",
+      compATitle:"Concurrent A",
+      compALabel:"shop-a.example",
+      compBTitle:"Concurrent B",
+      compBLabel:"shop-b.example",
+      footerAbout:"À propos",
+      footerHome:"Accueil",
+      footerSocials:"Réseaux",
+      whatsappLabel:"WhatsApp",
+      twitterLabel:"Twitter",
+      linkedinLabel:"LinkedIn",
+      instagramLabel:"Instagram"
+    },
+    es:{
+      heroTitle:"Inteligencia Global de Precios",
+      heroSubtitle:"Rastrea los precios de los competidores sin esfuerzo. Toma decisiones de precios más inteligentes. Haz crecer tu tienda.",
+      waitlistBtn:"Unirse a la lista de espera",
+      aboutTitle:"Sobre nosotros",
+      aboutText:"Somos un pequeño equipo de operadores y desarrolladores de comercio electrónico. Nuestro objetivo es eliminar el trabajo manual de seguimiento de precios para que las tiendas puedan enfocarse en crecer.",
+      missionTitle:"Misión",
+      missionText:"Automatizar el seguimiento de precios de competidores para comerciantes de todo el mundo.",
+      visionTitle:"Visión",
+      visionText:"Convertirse en el estándar global de inteligencia competitiva de precios — confiable para miles de comerciantes.",
+      lastUpdated:"Última actualización",
+      skuTitle:"Zapatillas de running — SKU: RS-123",
+      storeLabel:"Tu tienda",
+      compATitle:"Competidor A",
+      compALabel:"shop-a.example",
+      compBTitle:"Competidor B",
+      compBLabel:"shop-b.example",
+      footerAbout:"Sobre",
+      footerHome:"Inicio",
+      footerSocials:"Redes",
+      whatsappLabel:"WhatsApp",
+      twitterLabel:"Twitter",
+      linkedinLabel:"LinkedIn",
+      instagramLabel:"Instagram"
+    },
+    de:{
+      heroTitle:"Globale Preisintelligenz",
+      heroSubtitle:"Verfolgen Sie mühelos die Preise der Wettbewerber. Treffen Sie intelligentere Preisentscheidungen. Wachsen Sie Ihr Geschäft.",
+      waitlistBtn:"Warteliste beitreten",
+      aboutTitle:"Über uns",
+      aboutText:"Wir sind ein kleines, fokussiertes Team von E-Commerce-Betreibern und Ingenieuren. Unser Ziel ist es, die manuelle Preisüberwachung zu eliminieren, damit sich die Shops auf Wachstum konzentrieren können.",
+      missionTitle:"Mission",
+      missionText:"Automatisieren Sie die Wettbewerber-Preisüberwachung für Händler weltweit.",
+      visionTitle:"Vision",
+      visionText:"Der globale Standard für Wettbewerbsintelligenz werden — vertrauenswürdig für Tausende von Händler.",
+      lastUpdated:"Zuletzt aktualisiert",
+      skuTitle:"Laufschuhe — SKU: RS-123",
+      storeLabel:"Ihr Shop",
+      compATitle:"Wettbewerber A",
+      compALabel:"shop-a.example",
+      compBTitle:"Wettbewerber B",
+      compBLabel:"shop-b.example",
+      footerAbout:"Über",
+      footerHome:"Startseite",
+      footerSocials:"Soziales",
+      whatsappLabel:"WhatsApp",
+      twitterLabel:"Twitter",
+      linkedinLabel:"LinkedIn",
+      instagramLabel:"Instagram"
+    }
+  };
+
+  function enterSite(){
+    const countrySelect = document.getElementById('countrySelect');
+    const languageSelect = document.getElementById('languageSelect');
+
+    if(!countrySelect.value || !languageSelect.value){
+      alert("Please select both country and language to continue!");
+      return;
+    }
+
+    const currency = countrySelect.selectedOptions[0].dataset.currency;
+    const lang = languageSelect.value;
+
+    // update all prices
+    ['mockYourPrice','compAPrice','compBPrice'].forEach(id=>{
+      let el = document.getElementById(id);
+      let val = parseFloat(el.innerText);
+      el.innerText = currency + val.toFixed(2);
+    });
+
+    // update all translations
+    const t = translations[lang];
+    document.getElementById('heroTitle').innerText = t.heroTitle;
+    document.getElementById('heroSubtitle').innerText = t.heroSubtitle;
+    document.getElementById('waitlistBtn').innerText = t.waitlistBtn;
+    document.getElementById('aboutTitle').innerText = t.aboutTitle;
+    document.getElementById('aboutText').innerText = t.aboutText;
+    document.getElementById('missionTitle').innerText = t.missionTitle;
+    document.getElementById('missionText').innerText = t.missionText;
+    document.getElementById('visionTitle').innerText = t.visionTitle;
+    document.getElementById('visionText').innerText = t.visionText;
+    document.getElementById('lastUpdated').innerText = t.lastUpdated;
+    document.getElementById('skuTitle').innerText = t.skuTitle;
+    document.getElementById('storeLabel').innerText = t.storeLabel;
+    document.getElementById('compATitle').innerText = t.compATitle;
+    document.getElementById('compALabel').innerText = t.compALabel;
+    document.getElementById('compBTitle').innerText = t.compBTitle;
+    document.getElementById('compBLabel').innerText = t.compBLabel;
+    document.getElementById('footerAbout').innerText = t.footerAbout;
+    document.getElementById('footerHome').innerText = t.footerHome;
+    document.getElementById('footerSocials').innerText = t.footerSocials;
+    document.getElementById('whatsappLink').innerText = t.whatsappLabel;
+    document.getElementById('twitterLink').innerText = t.twitterLabel;
+    document.getElementById('linkedinLink').innerText = t.linkedinLabel;
+    document.getElementById('instagramLink').innerText = t.instagramLabel;
+
+    // hide overlay
+    document.getElementById('selectorOverlay').style.display = 'none';
+  }
+</script>
+</body>
+</html>

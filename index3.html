@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Global Price Intelligence — Track. React. Win.</title>
+<meta name="description" content="Automatic competitor price tracking for Shopify & WooCommerce — global, fast, and investor-ready." />
+<style>
+  /* =========================
+     BASE RESET & VARIABLES
+     ========================= */
+  :root{
+    --bg: #0f1724;
+    --card: #0b1220;
+    --muted: #94a3b8;
+    --accent: #4f46e5;
+    --accent-2: #06b6d4;
+    --glass: rgba(255,255,255,0.04);
+    --glass-2: rgba(255,255,255,0.02);
+    --card-border: rgba(255,255,255,0.06);
+    --white: #e6eef8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    --glass-shadow: 0 6px 20px rgba(50,50,93,0.18);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  .light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --muted: #475569;
+    --accent: #3b82f6;
+    --accent-2: #06b6d4;
+    --glass: rgba(17,24,39,0.03);
+    --glass-2: rgba(2,6,23,0.01);
+    --card-border: rgba(2,6,23,0.06);
+    --white: #0b1220;
+    --shadow: 0 10px 40px rgba(10,10,50,0.06);
+    --glass-shadow: 0 6px 18px rgba(9,30,66,0.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0));
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    transition:background .35s ease,color .35s ease;
+    font-size:16px;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* =========================
+     LAYOUT
+     ========================= */
+  .wrap{max-width:1200px;margin:0 auto;padding:24px}
+  nav{
+    position:fixed;left:0;right:0;top:12px;z-index:999;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 20px;border-radius:14px;margin:0 20px;
+    background:var(--glass);backdrop-filter: blur(8px);
+    box-shadow:var(--shadow);
+    border:1px solid var(--card-border);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;
+    box-shadow:var(--glass-shadow);
+  }
+  .brand h1{font-size:18px;font-weight:700;letter-spacing:0.2px}
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px}
+  .nav-links a:hover{color:var(--white);background:var(--glass)}
+  .controls{display:flex;gap:12px;align-items:center}
+
+  /* THEME TOGGLE BUTTON */
+  .theme-toggle{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--card-border);cursor:pointer;font-weight:600;
+    color:var(--muted);box-shadow:var(--glass-shadow);
+  }
+  .country-btn{
+    padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--card-border);cursor:pointer;color:var(--muted);
+  }
+
+  /* HERO */
+  .hero{
+    min-height:92vh;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding-top:84px;
+  }
+  .hero-left{max-width:720px;padding:32px;border-radius:20px;background:linear-gradient(180deg,var(--card),transparent);border:1px solid var(--card-border);box-shadow:var(--shadow)}
+  .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(79,70,229,0.14),rgba(6,182,212,0.08));color:var(--accent);font-weight:700;font-size:13px}
+  .hero-title{font-size:38px;margin-top:18px;line-height:1.02;font-weight:800}
+  .hero-sub{margin-top:14px;color:var(--muted);font-size:17px}
+  .cta-row{margin-top:22px;display:flex;gap:12px;align-items:center}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(79,70,229,0.18)}
+  .btn-ghost{background:transparent;border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;color:var(--muted);cursor:pointer}
+  .meta-row{display:flex;gap:16px;margin-top:20px;color:var(--muted);font-size:14px;align-items:center}
+
+  /* HERO VISUAL (RIGHT) */
+  .hero-right{
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .device{
+    width:420px;height:520px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);
+    border:1px solid var(--card-border);padding:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;
+    animation:float 6s ease-in-out infinite;
+  }
+  .device .top-bar{height:28px;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot.red{background:#ef4444}.dot.yellow{background:#f59e0b}.dot.green{background:#10b981}
+  .screen{margin-top:12px;background:linear-gradient(180deg,rgba(0,0,0,0.2),rgba(0,0,0,0.12));height:440px;border-radius:12px;padding:12px;overflow:auto}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.12),transparent)}
+  .price-row .title{font-weight:700}
+  .price-row .price{font-weight:800}
+
+  /* SECTIONS */
+  section{padding:72px 0;border-top:1px dashed rgba(255,255,255,0.02)}
+  .section-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+  .card{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--card-border);box-shadow:var(--glass-shadow);transition:transform .25s ease}
+  .card:hover{transform:translateY(-8px)}
+  .big-card{grid-column:span 2;padding:28px}
+
+  /* PRICING */
+  .pricing-row{display:flex;gap:25px;align-items:stretch;margin-top:20px}
+  .plan{flex:1;padding:18px;border-radius:14px;border:1px solid var(--card-border);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+  .plan h3{font-size:18px;margin-bottom:8px}
+  .plan .price{font-size:28px;font-weight:800}
+  .plan ul{margin-top:8px;color:var(--muted);line-height:1.6}
+  .plan button{margin-top:14px;display:block;width:100%;padding:10px 12px;border-radius:10px;border:none;cursor:pointer}
+
+  /* WAITLIST FORM */
+  .waitlist{display:flex;gap:12px;align-items:center;margin-top:18px}
+  .waitlist input, .waitlist select{padding:12px;border-radius:10px;border:1px solid var(--card-border);background:transparent;color:var(--white);min-width:0}
+  .small{padding:10px 12px;border-radius:10px}
+
+  /* FAQ */
+  .faq-item{border-radius:12px;border:1px solid var(--card-border);padding:14px;background:var(--glass);cursor:pointer}
+  .faq-item + .faq-item{margin-top:10px}
+
+  /* FOOTER */
+  footer{margin-top:36px;padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  /* RESPONSIVE */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:18px;padding-top:120px}
+    .hero-right{order:-1;display:flex;justify-content:center}
+    .section-grid{grid-template-columns:1fr}
+    .device{width:320px;height:420px}
+  }
+
+  /* ANIMATIONS */
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+  .fade-up{opacity:0;transform:translateY(20px);animation:fadeUp .8s forwards}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  /* UTILS */
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .pill{display:inline-block;padding:6px 12px;background:var(--glass);border-radius:999px;border:1px solid var(--card-border);font-weight:700}
+  .logo-small{width:30px;height:30px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:inline-block;margin-right:8px}
+  .badge {display:inline-block;padding:6px 10px;background:linear-gradient(90deg, rgba(79,70,229,0.12), rgba(6,182,212,0.08));border-radius:999px;color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="wrap" role="navigation" aria-label="Main navigation">
+    <div class="brand" onclick="scrollToTop()" style="cursor:pointer">
+      <div class="logo" aria-hidden>G</div>
+      <h1>Global Price Intelligence</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="controls">
+      <button class="country-btn" id="countryBtn" title="Choose country & language">🌐 <span id="countryLabel">Country</span></button>
+      <button class="theme-toggle" id="themeBtn" aria-pressed="false">🌙 Dark</button>
+    </div>
+  </nav>
+
+  <!-- PRE-LANDING: COUNTRY + LANGUAGE MODAL -->
+  <div id="selectorOverlay" style="position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:2000;padding:18px">
+    <div style="width:960px;max-width:100%;border-radius:16px;background:var(--card);border:1px solid var(--card-border);padding:22px;box-shadow:var(--shadow)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <div class="logo-small" style="display:inline-block;margin-bottom:6px"></div>
+          <h2 style="font-size:20px">Welcome — Choose your country & language</h2>
+          <p class="muted" style="margin-top:8px">We’ll personalize currency and language across the site. You can change this later.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button onclick="skipLanguage()" style="background:transparent;border:none;color:var(--muted);cursor:pointer">Skip</button>
+          <button onclick="closeSelector()" style="padding:8px 12px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer">Continue</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px">
+        <div style="padding:16px;border-radius:12px;background:var(--glass);border:1px solid var(--card-border)">
+          <label class="muted" style="display:block;margin-bottom:8px">Select language</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="pill lang-btn" data-lang="en" aria-pressed="false" style="background:transparent;border:1px solid var(--card-border)">English</button>
+            <button class="pill lang-btn" data-lang="es" aria-pressed="false">Español</button>
+            <button class="pill lang-btn" data-lang="fr" aria-pressed="false">Français</button>
+          </div>
+
+          <div style="margin-top:14px">
+            <label class="muted" style="display:block;margin-bottom:8px">Preview</label>
+            <div style="padding:12px;border-radius:10px;background:linear-gradient(90deg,rgba(79,70,229,0.03),transparent);border:1px solid var(--card-border);">
+              <strong id="previewTitle">Stop checking competitor prices manually</strong>
+              <p id="previewSub" class="muted" style="margin-top:8px;font-size:14px">Track competitor prices automatically and get alerts instantly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:16px;border-radius:12px;background:var(--glass);border:1px solid var(--card-border)">
+          <label class="muted" style="display:block;margin-bottom:8px">Select country</label>
+          <select id="countrySelect" style="width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid var(--card-border);color:var(--white)">
+            <!-- populated by JS -->
+          </select>
+
+          <div style="margin-top:12px;">
+            <label class="muted" style="display:block;margin-bottom:8px">Currency preview</label>
+            <div style="padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--card-border);text-align:center">
+              <div class="muted" style="font-size:13px">Pricing sample:</div>
+              <div style="margin-top:6px;font-weight:800;font-size:20px" id="currencySample">$29</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:18px;gap:10px">
+        <button onclick="applySelection()" class="btn-primary">Enter site — Personalize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="home" style="padding-top:120px" class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-left card">
+        <div class="eyebrow">Built for Shopify & WooCommerce</div>
+        <h2 id="heroTitle" class="hero-title">Stop checking competitor prices manually</h2>
+        <p id="heroSub" class="hero-sub">Track competitor prices automatically, get email alerts, and receive simple pricing suggestions — all in one lightweight dashboard.</p>
+
+        <div class="cta-row">
+          <button class="btn-primary" id="joinWaitlistTop">Join Waitlist</button>
+          <button class="btn-ghost" onclick="scrollToSection('features')">See Features</button>
+        </div>
+
+        <div class="meta-row">
+          <div><span class="badge">Beta</span> <span class="muted" id="betaText">Limited invites</span></div>
+          <div class="muted">•</div>
+          <div class="muted">Saves 4–8 hrs/week</div>
+        </div>
+
+        <!-- Waitlist briefly inside hero -->
+        <div style="margin-top:18px">
+          <form id="waitlistFormInline" class="waitlist" onsubmit="return handleWaitlist(event)">
+            <input id="wlEmail" type="email" placeholder="Your email" aria-label="Email" required style="flex:1" />
+            <select id="wlPlatform" aria-label="Platform" class="small">
+              <option value="shopify">Shopify</option>
+              <option value="woocommerce">WooCommerce</option>
+            </select>
+            <button class="small" type="submit" style="background:var(--accent);border:none;color:white">Join</button>
+          </form>
+          <div id="waitMsgInline" style="margin-top:8px;font-size:13px"></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="device">
+          <div class="top-bar">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            <div style="flex:1"></div>
+            <div class="muted" style="font-size:13px">v0.9 • beta</div>
+          </div>
+
+          <div class="screen">
+            <!-- small mockup of price rows -->
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="price-row">
+                <div><div class="title">Running Shoes — SKU: RS-123</div><div class="muted" style="font-size:13px">Your store</div></div>
+                <div class="price" id="mockYourPrice">29.00</div>
+              </div>
+
+              <div class="price-row">
+                <div><div class="title">Competitor A</div><div class="muted" style="font-size:13px">shop-a.example</div></div>
+                <div class="price">27.99</div>
+              </div>
+
+              <div class="price-row">
+                <div><div class="title">Competitor B</div><div class="muted" style="font-size:13px">shop-b.example</div></div>
+                <div class="price">29.99</div>
+              </div>
+
+              <div style="margin-top:10px" class="muted">Last updated: <span id="mockUpdated">2h ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <h2 class="title">Key Features</h2>
+          <p class="muted">Everything merchants need to stop manual price checks and start making profitable decisions.</p>
+        </div>
+        <div class="center" style="min-width:220px">
+          <div class="pill">Automatic scraping</div>
+        </div>
+      </div>
+
+      <div class="section-grid" style="margin-top:18px">
+        <div class="card">
+          <h3>Auto price scraper</h3>
+          <p class="muted" style="margin-top:8px">Scrapes competitor product pages every 6–12 hours (configurable) and normalizes prices & currencies.</p>
+        </div>
+
+        <div class="card">
+          <h3>Clean dashboard</h3>
+          <p class="muted" style="margin-top:8px">See your price vs competitors, historical charts, and quick indicators (cheaper / same / more expensive).</p>
+        </div>
+
+        <div class="card">
+          <h3>Email alerts</h3>
+          <p class="muted" style="margin-top:8px">Get notified immediately when competitor prices change — stay reactive without the tabs and spreadsheets.</p>
+        </div>
+
+        <div class="card big-card">
+          <h3>Simple pricing suggestions</h3>
+          <p class="muted" style="margin-top:8px">Rule-based suggestions: increase / reduce / hold. No AI needed for V1 — actionable and transparent logic.</p>
+        </div>
+
+        <div class="card">
+          <h3>Multi-store support</h3>
+          <p class="muted" style="margin-top:8px">Add multiple products and competitor URLs — ideal for SMEs using Shopify and WooCommerce.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <h2 class="title">How it Works</h2>
+      <p class="muted">Set up in 3 simple steps — no technical skills required.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px">
+        <div class="card fade-up">
+          <h4>1 — Add product</h4>
+          <p class="muted" style="margin-top:8px">Paste your product URL and set your current price.</p>
+        </div>
+        <div class="card fade-up" style="animation-delay:.08s">
+          <h4>2 — Add competitors</h4>
+          <p class="muted" style="margin-top:8px">Add competitor product URLs — our scraper detects price variations automatically.</p>
+        </div>
+        <div class="card fade-up" style="animation-delay:.16s">
+          <h4>3 — See results</h4>
+          <p class="muted" style="margin-top:8px">Dashboard updates and email alerts keep you informed — pricing suggestions included.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <h2 class="title">Pricing</h2>
+          <p class="muted">Simple plans — you only pay when you scale. Prices shown in your selected currency.</p>
+        </div>
+        <div class="muted" id="pricingNote"></div>
+      </div>
+
+      <div class="pricing-row">
+        <div class="plan card">
+          <h3>Starter</h3>
+          <div class="price" id="starterPrice">—</div>
+          <ul>
+            <li>Track up to 20 products</li>
+            <li>Email alerts</li>
+            <li>Basic dashboard</li>
+          </ul>
+          <button style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white">Get Started</button>
+        </div>
+        <div class="plan card">
+          <h3>Growth</h3>
+          <div class="price" id="growthPrice">—</div>
+          <ul>
+            <li>Track up to 200 products</li>
+            <li>Scheduled scraping</li>
+            <li>CSV export</li>
+          </ul>
+          <button style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white">Start Trial</button>
+        </div>
+        <div class="plan card">
+          <h3>Pro</h3>
+          <div class="price" id="proPrice">—</div>
+          <ul>
+            <li>Unlimited products</li>
+            <li>Team seats</li>
+            <li>Priority support</li>
+          </ul>
+          <button style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / MISSION / VISION / TERMS -->
+    <section id="about">
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex:1">
+          <h2 class="title">About & Mission</h2>
+          <p class="muted">We are a small, focused team of e-commerce operators and engineers. Our mission: eliminate the manual labor of price monitoring so stores can focus on growth.</p>
+
+          <h3 style="margin-top:16px">Vision</h3>
+          <p class="muted">To become the global standard for competitive price intelligence — trusted by thousands of merchants across geographies.</p>
+        </div>
+
+        <div style="width:320px">
+          <div class="card">
+            <h4>Terms & Conditions (Summary)</h4>
+            <p class="muted" style="margin-top:8px">We follow ethical scraping guidelines, comply with regional data protection laws, and only store price snapshots and non-sensitive metadata. Full T&C available on request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2 class="title center">Trusted by early merchants</h2>
+      <p class="muted center">Beta merchants and pilot stores already tracking hundreds of products.</p>
+      <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;flex-wrap:wrap">
+        <div class="card" style="width:260px">
+          <strong>Acme Apparel</strong>
+          <p class="muted" style="margin-top:6px">“Saved our team 6 hours weekly — pricing suggestions actually work.”</p>
+        </div>
+        <div class="card" style="width:260px">
+          <strong>Urban Gadgets</strong>
+          <p class="muted" style="margin-top:6px">“Simple to set up. The dashboard is extremely clear for non-technical staff.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="title">FAQ</h2>
+      <div style="margin-top:12px">
+        <div class="faq-item" onclick="toggleFaq(this)"><strong>How often are prices scraped?</strong><div class="muted" style="margin-top:8px">By default every 12 hours. Configurable to 6–24 hours in settings.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)" style="margin-top:8px"><strong>Does it work with Shopify & WooCommerce?</strong><div class="muted" style="margin-top:8px">Yes — V1 supports public product pages from both platforms. Private storefronts need store connection (future).</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)" style="margin-top:8px"><strong>Is there a free plan?</strong><div class="muted" style="margin-top:8px">Beta invites include a free trial. Pricing will be tiered as shown above.</div></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
+        <a href="#about">About</a> • <a href="#faq">FAQ</a> • <a href="#pricing">Pricing</a> • <a href="#home">Home</a>
+      </div>
+      <div style="margin-top:12px">© <span id="year"></span> Global Price Intelligence Made By Joseph Moses From Nigeria — All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    /***********************
+      TRANSLATIONS & DATA
+    ************************/
+    const translations = {
+      en: {
+        heroTitle: "Stop checking competitor prices manually",
+        heroSub: "Track competitor prices automatically, get email alerts, and receive simple pricing suggestions — all in one lightweight dashboard.",
+        featuresTitle: "Key Features",
+        howTitle: "How it Works",
+        pricingTitle: "Pricing",
+        aboutTitle: "About & Mission",
+        joinWaitlist: "Join Waitlist",
+        betaText: "Limited invites",
+        currencySample: "Sample: {symbol}29",
+        pricingNote: "Prices shown per month (est.)",
+        footer: "All rights reserved."
+      },
+      es: {
+        heroTitle: "Deja de revisar precios de competidores manualmente",
+        heroSub: "Rastrea precios automáticamente, recibe alertas por correo y sugerencias sencillas de precios — todo en un panel ligero.",
+        featuresTitle: "Características clave",
+        howTitle: "Cómo funciona",
+        pricingTitle: "Precios",
+        aboutTitle: "Acerca & Misión",
+        joinWaitlist: "Únete a la lista",
+        betaText: "Invitaciones limitadas",
+        currencySample: "Ejemplo: {symbol}29",
+        pricingNote: "Precios mostrados al mes (estimado)",
+        footer: "Todos los derechos reservados."
+      },
+      fr: {
+        heroTitle: "Arrêtez de vérifier manuellement les prix concurrents",
+        heroSub: "Surveillez les prix automatiquement, recevez des alertes par e-mail et obtenez des suggestions de prix simples — tout dans un tableau léger.",
+        featuresTitle: "Fonctionnalités clés",
+        howTitle: "Comment ça marche",
+        pricingTitle: "Tarifs",
+        aboutTitle: "À propos & Mission",
+        joinWaitlist: "Rejoindre la liste",
+        betaText: "Invitations limitées",
+        currencySample: "Exemple : {symbol}29",
+        pricingNote: "Prix affichés par mois (est.)",
+        footer: "Tous droits réservés."
+      }
+    };
+
+    const countries = [
+      { code: "US", name: "United States", currency: "USD", symbol: "$", decimals: 2 },
+      { code: "GB", name: "United Kingdom", currency: "GBP", symbol: "£", decimals: 2 },
+      { code: "EU", name: "European Union", currency: "EUR", symbol: "€", decimals: 2 },
+      { code: "CA", name: "Canada", currency: "CAD", symbol: "CA$", decimals: 2 },
+      { code: "NG", name: "Nigeria", currency: "NGN", symbol: "₦", decimals: 0 },
+      { code: "IN", name: "India", currency: "INR", symbol: "₹", decimals: 0 },
+      { code: "JP", name: "Japan", currency: "JPY", symbol: "¥", decimals: 0 },
+      { code: "MX", name: "Mexico", currency: "MXN", symbol: "MX$", decimals: 2 },
+      { code: "AU", name: "Australia", currency: "AUD", symbol: "A$", decimals: 2 }
+    ];
+
+    const pricingBaseUSD = { starter: 29, growth: 49, pro: 99 };
+
+    /***********************
+      UTILITY FUNCTIONS
+    ************************/
+    function formatCurrency(valueUSD, countryCode) {
+      const c = countries.find(x => x.code === countryCode) || countries[0];
+      // naive conversion estimate — for demo we use fixed rates; in prod use live rates server-side
+      const rates = { USD:1, GBP:0.78, EUR:0.92, CAD:1.35, NGN:1200, INR:83, JPY:155, MXN:17, AUD:1.45 };
+      const rate = rates[c.currency] || 1;
+      const val = valueUSD * rate;
+      const decimals = c.decimals;
+      return `${c.symbol}${Number(val).toLocaleString(undefined,{minimumFractionDigits:decimals,maximumFractionDigits:decimals})}`;
+    }
+
+    function setText(id, text) { const el = document.getElementById(id); if(el) el.textContent = text; }
+
+    /***********************
+      INITIAL STATE & LOCAL STORAGE
+    ************************/
+    const stored = JSON.parse(localStorage.getItem("gpi_user") || "{}");
+    let state = {
+      lang: stored.lang || "en",
+      country: stored.country || "US",
+      theme: stored.theme || "dark"
+    };
+
+    // apply theme
+    function applyTheme() {
+      if (state.theme === "light") document.documentElement.classList.add("light");
+      else document.documentElement.classList.remove("light");
+      document.getElementById("themeBtn").textContent = state.theme === "light" ? "🌞 Light" : "🌙 Dark";
+    }
+    applyTheme();
+
+    /***********************
+      POPULATE COUNTRY SELECT & PREVIEW
+    ************************/
+    const countrySelect = document.getElementById("countrySelect");
+    const countryLabel = document.getElementById("countryLabel");
+    const currencySample = document.getElementById("currencySample");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewSub = document.getElementById("previewSub");
+
+    function populateCountries() {
+      countrySelect.innerHTML = countries.map(c => `<option value="${c.code}">${c.name} (${c.currency})</option>`).join("");
+      countrySelect.value = state.country;
+      countryLabel.textContent = countries.find(c=>c.code===state.country).name;
+      updateCurrencySample();
+    }
+
+    function updateCurrencySample() {
+      const code = countrySelect.value || state.country;
+      currencySample.textContent = formatCurrency(29, code);
+    }
+
+    // language selection buttons
+    document.querySelectorAll(".lang-btn").forEach(btn=>{
+      btn.addEventListener("click", e=>{
+        document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed","false"));
+        btn.setAttribute("aria-pressed","true");
+        const lang = btn.dataset.lang;
+        previewTitle.textContent = translations[lang].heroTitle;
+        previewSub.textContent = translations[lang].heroSub;
+        state.lang = lang;
+      });
+    });
+
+    // set initial language active
+    function setInitialLangButtons() {
+      const btn = document.querySelector(`.lang-btn[data-lang="${state.lang}"]`);
+      if(btn) btn.setAttribute("aria-pressed","true");
+      previewTitle.textContent = translations[state.lang].heroTitle;
+      previewSub.textContent = translations[state.lang].heroSub;
+    }
+
+    populateCountries();
+    setInitialLangButtons();
+
+    // when country select changes
+    countrySelect.addEventListener("change", updateCurrencySample);
+
+    /***********************
+      APPLY SELECTION (ENTER SITE)
+    ************************/
+    const selectorOverlay = document.getElementById("selectorOverlay");
+    function applySelection(){
+      state.country = countrySelect.value || state.country;
+      // lang already set by buttons; if none, default to existing
+      localStorage.setItem("gpi_user", JSON.stringify(state));
+      // use translations to update content
+      applyTranslations();
+      populatePricing();
+      selectorOverlay.style.display = "none";
+      countryLabel.textContent = countries.find(c=>c.code===state.country).name;
+    }
+    function closeSelector(){ selectorOverlay.style.display = "none"; applyTranslations(); populatePricing(); }
+    function skipLanguage(){ selectorOverlay.style.display = "none"; applyTranslations(); populatePricing(); }
+
+    // If user already had selection, hide overlay
+    if (stored.lang && stored.country) {
+      selectorOverlay.style.display = "none";
+      applyTranslations();
+      populatePricing();
+      countryLabel.textContent = countries.find(c=>c.code===state.country).name;
+    }
+
+    /***********************
+      TRANSLATIONS: apply to page
+    ************************/
+    function applyTranslations(){
+      const t = translations[state.lang] || translations.en;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("betaText").textContent = t.betaText;
+      document.getElementById("pricingNote").textContent = t.pricingNote;
+      // update join waitlist button
+      document.getElementById("joinWaitlistTop").textContent = t.joinWaitlist;
+      // pricing samples
+      const sampleText = t.currencySample.replace("{symbol}", countries.find(c=>c.code===state.country).symbol);
+      // set currency sample in overlay if visible
+      const sampleEl = document.getElementById("currencySample");
+      if(sampleEl) sampleEl.textContent = formatCurrency(29, state.country);
+      // update footer
+      // more translations can be added for sections as needed
+    }
+
+    /***********************
+      PRICING POPULATION
+    ************************/
+    function populatePricing(){
+      const code = state.country || "US";
+      setText("starterPrice", formatCurrency(pricingBaseUSD.starter, code));
+      setText("growthPrice", formatCurrency(pricingBaseUSD.growth, code));
+      setText("proPrice", formatCurrency(pricingBaseUSD.pro, code));
+      // mock your price displayed in device mockup
+      setText("mockYourPrice", formatCurrency(29, code));
+      setText("mockUpdated", "Just now");
+    }
+
+    /***********************
+      THEME TOGGLE
+    ************************/
+    document.getElementById("themeBtn").addEventListener("click", ()=>{
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("gpi_user", JSON.stringify(state));
+      applyTheme();
+    });
+
+    /***********************
+      WAITLIST FORM HANDLING
+    ************************/
+    function handleWaitlist(e){
+      e.preventDefault();
+      const email = document.getElementById("wlEmail").value.trim();
+      const platform = document.getElementById("wlPlatform").value;
+      if (!validateEmail(email)) {
+        showWaitMsg("Please enter a valid email", true);
+        return false;
+      }
+      // simulate saving to local storage as 'submissions'
+      const submissions = JSON.parse(localStorage.getItem("gpi_waitlist") || "[]");
+      submissions.push({email, platform, country: state.country, lang: state.lang, date: new Date().toISOString()});
+      localStorage.setItem("gpi_waitlist", JSON.stringify(submissions));
+      showWaitMsg("You're on the waitlist — check your email for confirmation", false);
+      document.getElementById("wlEmail").value = "";
+      return false;
+    }
+    function showWaitMsg(msg, isError){
+      const el = document.getElementById("waitMsgInline");
+      el.textContent = msg;
+      el.style.color = isError ? getComputedStyle(document.documentElement).getPropertyValue("--danger") : getComputedStyle(document.documentElement).getPropertyValue("--success");
+    }
+    function validateEmail(email){ return /\S+@\S+\.\S+/.test(email); }
+
+    /***********************
+      FAQ TOGGLE
+    ************************/
+    function toggleFaq(el){
+      // simple toggle for demo (we show/hide by toggling class)
+      if (el.classList.contains("open")) {
+        el.classList.remove("open");
+        el.querySelector(".muted").style.display = "none";
+      } else {
+        el.classList.add("open");
+        el.querySelector(".muted").style.display = "block";
+      }
+    }
+    // Initialize FAQ: hide inner muted blocks by default
+    document.querySelectorAll(".faq-item .muted").forEach(m => m.style.display = "none");
+
+    /***********************
+      NAV HELPERS & SMALL UX
+    ************************/
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth"});
+    }
+    function scrollToTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
+
+    // attach waitlist top button to open inline (same form)
+    document.getElementById("joinWaitlistTop").addEventListener("click", ()=> document.getElementById("wlEmail").focus());
+
+    // check if overlay should be shown (if not already set)
+    function showOverlayIfNeeded(){
+      const stored = JSON.parse(localStorage.getItem("gpi_user") || "{}");
+      if(!stored.country || !stored.lang){
+        document.getElementById("selectorOverlay").style.display = "flex";
+      } else {
+        document.getElementById("selectorOverlay").style.display = "none";
+      }
+    }
+    showOverlayIfNeeded();
+
+    /***********************
+      INIT
+    ************************/
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyTranslations();
+    populatePricing();
+    populateCountries();
+
+    // expose some functions to window for inline buttons
+    window.applySelection = applySelection;
+    window.closeSelector = closeSelector;
+    window.skipLanguage = skipLanguage;
+    window.toggleFaq = toggleFaq;
+    window.handleWaitlist = handleWaitlist;
+    window.scrollToSection = scrollToSection;
+
+    // small accessibility: allow overlay close on Escape
+    document.addEventListener("keydown",(e)=>{ if(e.key==="Escape"){ document.getElementById("selectorOverlay").style.display="none"; } });
+
+  </script>
+</body>
+</html>

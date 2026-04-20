@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PriceTrack AI | Global Price Optimization</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--primary:#4567b7;--secondary:#9333ea;--success:#10b981}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden}body.light{--bg:#fff;--text:#111827;--text-secondary:#4b5563;--card:#fff;--border:#e5e7eb;--nav-bg:rgba(255,255,255,.95)}body.dark{--bg:#0f172a;--text:#f1f5f9;--text-secondary:#94a3b8;--card:#1e293b;--border:#334155;--nav-bg:rgba(15,23,42,.95)}body{background:var(--bg);color:var(--text);transition:all .4s}html{scroll-behavior:smooth}#languageSelector{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);z-index:10000;display:flex;align-items:center;justify-content:center}#languageSelector.hidden{display:none}.selector-container{background:#fff;padding:60px 50px;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);max-width:550px;width:90%;animation:slideUp .8s}.selector-header{text-align:center;margin-bottom:40px}.selector-icon{font-size:4rem;margin-bottom:20px;animation:float 3s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}@keyframes slideUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}.selector-header h1{font-size:2.2rem;color:#1f2937;font-weight:900;margin-bottom:10px}.selector-header p{font-size:1.1rem;color:#6b7280}.selection-group{margin-bottom:30px}.selection-group label{display:block;font-size:1rem;font-weight:700;color:#374151;margin-bottom:12px}.selection-group select{width:100%;padding:18px 50px 18px 20px;border:3px solid #e5e7eb;border-radius:14px;font-size:1.1rem;color:#1f2937;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%234b5563' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 15px center/20px;cursor:pointer;appearance:none;transition:all .3s}.selection-group select:focus{outline:0;border-color:#667eea;box-shadow:0 0 0 4px rgba(102,126,234,.1)}.selector-btn{width:100%;padding:20px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:14px;font-size:1.2rem;font-weight:800;cursor:pointer;transition:all .4s;box-shadow:0 10px 30px rgba(102,126,234,.4)}.selector-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 15px 40px rgba(102,126,234,.5)}.selector-btn:disabled{opacity:.5;cursor:not-allowed}.selector-footer{text-align:center;margin-top:25px;font-size:.9rem;color:#9ca3af}#mainContent{display:none}#mainContent.visible{display:block}nav{position:fixed;top:0;width:100%;backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid var(--border);box-shadow:0 4px 6px -1px rgba(0,0,0,.1);background:var(--nav-bg)}.nav-container{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto;padding:20px 30px;height:80px}.logo{display:flex;align-items:center;gap:15px;font-weight:800;font-size:1.3rem}.logo-icon{font-size:2rem}.nav-links{display:flex;gap:25px;list-style:none}.nav-links a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--text-secondary);position:relative;cursor:pointer;transition:color .3s}.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .3s}.nav-links a:hover{color:var(--primary)}.nav-links a:hover::after{width:100%}.nav-actions{display:flex;align-items:center;gap:15px}.lang-indicator{padding:10px 18px;background:var(--card);border:2px solid var(--border);border-radius:10px;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px}.theme-toggle{background:var(--card);border:2px solid var(--border);border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:all .4s}.theme-toggle:hover{transform:rotate(180deg) scale(1.1);border-color:var(--primary)}.hero{padding:160px 30px 100px;min-height:100vh;display:flex;align-items:center}.hero-content{max-width:1300px;margin:0 auto;text-align:center}.hero-badge{display:inline-block;padding:12px 28px;border-radius:50px;font-size:.95rem;font-weight:700;background:linear-gradient(135deg,rgba(69,103,183,.15),rgba(147,51,234,.15));color:var(--primary);border:2px solid rgba(69,103,183,.3);margin-bottom:30px}.hero h1{font-size:4.5rem;line-height:1.15;margin-bottom:30px;font-weight:900;letter-spacing:-.02em}.gradient-text{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero-subtitle{font-size:1.5rem;margin-bottom:50px;line-height:1.8;color:var(--text-secondary);max-width:900px;margin-left:auto;margin-right:auto}.hero-form{max-width:600px;margin:0 auto 40px}.input-group{display:flex;gap:15px;margin-bottom:15px}.input-group input{flex:1;padding:18px 24px;border-radius:12px;border:2px solid var(--border);font-size:1.1rem;background:var(--card);color:var(--text);transition:all .3s}.input-group input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px rgba(69,103,183,.1)}.btn{padding:18px 40px;border-radius:12px;font-weight:700;font-size:1.1rem;cursor:pointer;border:none;transition:all .3s;display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 20px rgba(69,103,183,.4)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(69,103,183,.5)}.trust-badges{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;color:var(--text-secondary);font-size:.95rem}.trust-badge{display:flex;align-items:center;gap:8px}.section-container{max-width:1300px;margin:0 auto}.section-title{font-size:3rem;text-align:center;margin-bottom:20px;font-weight:900}.section-subtitle{text-align:center;font-size:1.2rem;color:var(--text-secondary);max-width:700px;margin:0 auto 60px;line-height:1.8}.stats-section{padding:100px 30px;background:linear-gradient(135deg,rgba(69,103,183,.05),rgba(147,51,234,.05))}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;max-width:1100px;margin:0 auto}.stat-card{text-align:center}.stat-number{font-size:4rem;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}.stat-label{font-size:1.2rem;color:var(--text-secondary);font-weight:600}.problem-section,.how-it-works,.about-section{padding:100px 30px;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}.problem-card{padding:40px;border-radius:20px;background:var(--bg);border:1px solid var(--border);transition:all .3s}.problem-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(0,0,0,.15);border-color:#ef4444}.problem-icon{font-size:3rem;margin-bottom:20px}.problem-card h3,.value-card h3{font-size:1.5rem;margin-bottom:15px;font-weight:800}.problem-card p,.value-card p{color:var(--text-secondary);line-height:1.8}.solution-section,.values-section,.pricing-section{padding:100px 30px}.features-grid,.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px}.feature-card,.value-card{padding:45px;border-radius:20px;background:var(--card);border:1px solid var(--border);transition:all .4s}.feature-card:hover,.value-card:hover{transform:translateY(-15px);box-shadow:0 25px 50px rgba(0,0,0,.15);border-color:var(--primary)}.feature-icon{width:80px;height:80px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:28px;background:linear-gradient(135deg,rgba(69,103,183,.15),rgba(147,51,234,.15))}.feature-card h3{font-size:1.7rem;margin-bottom:20px;font-weight:800}.feature-card p{color:var(--text-secondary);line-height:1.8;font-size:1.1rem}.mission-section{padding:100px 30px;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:50px;max-width:1200px;margin:60px auto 0}.mission-card{padding:50px;border-radius:24px;background:var(--bg);border:2px solid var(--border);transition:all .4s}.mission-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,0,0,.15);border-color:var(--primary)}.mission-icon,.value-icon{font-size:3.5rem;margin-bottom:20px}.mission-card h3{font-size:2rem;margin-bottom:20px;font-weight:900}.mission-card p{font-size:1.15rem;line-height:1.9;color:var(--text-secondary)}.value-card{text-align:center;padding:40px 35px}.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px;max-width:1100px;margin:0 auto}.step-card{text-align:center}.step-number{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;margin:0 auto 30px;box-shadow:0 10px 30px rgba(69,103,183,.4)}.step-card h3{font-size:1.8rem;margin-bottom:15px;font-weight:800}.step-card p{color:var(--text-secondary);line-height:1.8;font-size:1.1rem}.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;max-width:1100px;margin:0 auto}.pricing-card{padding:50px 40px;border-radius:24px;background:var(--card);border:2px solid var(--border);transition:all .4s;text-align:center}.pricing-card:hover{transform:translateY(-15px);box-shadow:0 30px 60px rgba(0,0,0,.2)}.pricing-card.featured{border-color:var(--primary);box-shadow:0 20px 50px rgba(69,103,183,.3);position:relative}.pricing-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:8px 24px;border-radius:50px;font-weight:700;font-size:.85rem}.pricing-card h3{font-size:1.8rem;margin-bottom:15px;font-weight:800}.price{font-size:3.5rem;font-weight:900;margin:30px 0}.price-currency{font-size:2rem}.price-period{font-size:1.2rem;color:var(--text-secondary)}.pricing-features{list-style:none;margin:40px 0;text-align:left}.pricing-features li{padding:12px 0;display:flex;align-items:center;gap:12px;font-size:1.05rem}.pricing-features li::before{content:'✓';width:24px;height:24px;background:var(--success);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}.about-content{max-width:900px;margin:0 auto;text-align:center}.about-content p{font-size:1.25rem;line-height:2;color:var(--text-secondary);margin-bottom:30px}.legal-section{padding:100px 30px}.legal-content{max-width:900px;margin:0 auto}.legal-content h3{font-size:1.8rem;margin:40px 0 20px;font-weight:800}.legal-content p,.legal-content li{font-size:1.05rem;line-height:1.9;color:var(--text-secondary);margin-bottom:15px}.legal-content ul{margin-left:25px;margin-bottom:20px}.cta-section{padding:120px 30px;background:linear-gradient(135deg,rgba(69,103,183,.1),rgba(147,51,234,.1));text-align:center}.cta-content{max-width:800px;margin:0 auto}.cta-section h2{font-size:3.5rem;margin-bottom:30px;font-weight:900}.cta-section p{font-size:1.3rem;color:var(--text-secondary);margin-bottom:50px;line-height:1.8}footer{padding:80px 30px 40px;background:var(--card);border-top:1px solid var(--border)}.footer-container{max-width:1300px;margin:0 auto}.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;margin-bottom:60px}.footer-column h4{font-size:1.3rem;margin-bottom:20px;font-weight:800}.footer-links{list-style:none}.footer-links li{margin-bottom:12px}.footer-links a{color:var(--text-secondary);text-decoration:none;transition:color .3s;cursor:pointer}.footer-links a:hover{color:var(--primary)}.footer-bottom{text-align:center;padding-top:40px;border-top:1px solid var(--border);color:var(--text-secondary)}.success-message{padding:20px;border-radius:12px;font-weight:700;margin-top:20px}.success-message.success{background:#d1fae5;color:#065f46;border:2px solid var(--success)}.success-message.hidden{display:none}.spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-radius:50%;border-top-color:#fff;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media (max-width:1024px){.nav-links{display:none}.hero h1{font-size:3.5rem}}@media (max-width:768px){.hero h1{font-size:2.5rem}.hero-subtitle{font-size:1.2rem}.input-group{flex-direction:column}.section-title,.cta-section h2{font-size:2.2rem}}
+</style>
+</head>
+<body class="light">
+
+<div id="languageSelector">
+<div class="selector-container">
+<div class="selector-header">
+<div class="selector-icon">🌍</div>
+<h1>Welcome to PriceTrack AI</h1>
+<p>Select your language and country to continue</p>
+</div>
+<div class="selection-group">
+<label for="languageSelect">Language / Langue / Idioma</label>
+<select id="languageSelect">
+<option value="">-- Select Language --</option>
+<option value="en">🇬🇧 English</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+</div>
+<div class="selection-group">
+<label for="countrySelect">Country / Pays / País</label>
+<select id="countrySelect">
+<option value="">-- Select Country --</option>
+<option value="US">🇺🇸 United States (USD)</option>
+<option value="GB">🇬🇧 United Kingdom (GBP)</option>
+<option value="NG">🇳🇬 Nigeria (NGN)</option>
+<option value="FR">🇫🇷 France (EUR)</option>
+<option value="ES">🇪🇸 Spain (EUR)</option>
+<option value="DE">🇩🇪 Germany (EUR)</option>
+<option value="CA">🇨🇦 Canada (CAD)</option>
+<option value="AU">🇦🇺 Australia (AUD)</option>
+</select>
+</div>
+<button class="selector-btn" id="proceedBtn" disabled>Continue / Continuer / Continuar</button>
+<p class="selector-footer">Your selection helps us personalize your experience</p>
+</div>
+</div>
+
+<div id="mainContent">
+<nav>
+<div class="nav-container">
+<div class="logo">
+<span class="logo-icon">📊</span>
+<span>PriceTrack AI</span>
+</div>
+<ul class="nav-links">
+<li><a onclick="scrollTo('features')" data-i18n="nav_features">Features</a></li>
+<li><a onclick="scrollTo('mission')" data-i18n="nav_mission">Mission</a></li>
+<li><a onclick="scrollTo('how-it-works')" data-i18n="nav_how">How It Works</a></li>
+<li><a onclick="scrollTo('pricing')" data-i18n="nav_pricing">Pricing</a></li>
+<li><a onclick="scrollTo('about')" data-i18n="nav_about">About</a></li>
+<li><a onclick="scrollTo('waitlist')" data-i18n="nav_waitlist">Join Waitlist</a></li>
+</ul>
+<div class="nav-actions">
+<div class="lang-indicator" id="langIndicator">🌍 EN</div>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<span class="hero-badge" data-i18n="hero_badge">🚀 Now in Beta - Limited Spots Available</span>
+<h1><span data-i18n="hero_title1">Never Lose Sales to</span> <span class="gradient-text" data-i18n="hero_title2">Competitors Again</span></h1>
+<p class="hero-subtitle" data-i18n="hero_subtitle">Automated price tracking and AI-powered recommendations for e-commerce stores. Track competitors in real-time and optimize your pricing strategy instantly.</p>
+<div class="hero-form">
+<form id="waitlistForm">
+<div class="input-group">
+<input type="email" name="user_email" data-i18n-placeholder="email_placeholder" placeholder="Enter your email" required>
+<button type="submit" class="btn btn-primary" id="submitBtn"><span id="btnText" data-i18n="btn_join">Join Waitlist</span></button>
+</div>
+</form>
+<div id="successMessage" class="success-message hidden"></div>
+</div>
+<div class="trust-badges">
+<div class="trust-badge"><span>✓</span><span data-i18n="trust_trial">Free 14-day trial</span></div>
+<div class="trust-badge"><span>✓</span><span data-i18n="trust_nocard">No credit card required</span></div>
+<div class="trust-badge"><span>✓</span><span data-i18n="trust_cancel">Cancel anytime</span></div>
+</div>
+</div>
+</section>
+
+<section class="stats-section">
+<div class="section-container">
+<h2 class="section-title" data-i18n="stats_title">Trusted Globally</h2>
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-number">150+</div>
+<div class="stat-label" data-i18n="stats_countries">Countries Worldwide</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">10K+</div>
+<div class="stat-label" data-i18n="stats_stores">E-Commerce Stores</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">$50M+</div>
+<div class="stat-label" data-i18n="stats_revenue">Revenue Optimized</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">99.9%</div>
+<div class="stat-label" data-i18n="stats_uptime">Platform Uptime</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="problem-section">
+<div class="section-container">
+<h2 class="section-title" data-i18n="problem_title">The Problem Every E-Commerce Store Faces</h2>
+<p class="section-subtitle" data-i18n="problem_subtitle">Managing competitive pricing manually is time-consuming, error-prone, and costs you sales</p>
+<div class="problem-grid">
+<div class="problem-card">
+<div class="problem-icon">⏰</div>
+<h3 data-i18n="problem1_title">Wasted Time</h3>
+<p data-i18n="problem1_desc">Spending hours every day manually checking competitor prices across multiple platforms and spreadsheets.</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon">💸</div>
+<h3 data-i18n="problem2_title">Lost Revenue</h3>
+<p data-i18n="problem2_desc">Pricing too high loses customers. Pricing too low kills your margins. Finding the sweet spot is nearly impossible manually.</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon">📉</div>
+<h3 data-i18n="problem3_title">Slow Reactions</h3>
+<p data-i18n="problem3_desc">By the time you notice competitor price changes, you've already lost valuable sales opportunities.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="solution-section" id="features">
+<div class="section-container">
+<h2 class="section-title" data-i18n="solution_title">Automate Your Competitive Intelligence</h2>
+<p class="section-subtitle" data-i18n="solution_subtitle">PriceTrack AI monitors your competitors 24/7 and gives you intelligent pricing recommendations in real-time</p>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">🎯</div>
+<h3 data-i18n="feature1_title">Real-Time Tracking</h3>
+<p data-i18n="feature1_desc">Automatically track competitor prices every 6-12 hours. Never miss a price change again.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🤖</div>
+<h3 data-i18n="feature2_title">AI Recommendations</h3>
+<p data-i18n="feature2_desc">Get intelligent pricing suggestions based on market data, competitor movements, and your margins.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📧</div>
+<h3 data-i18n="feature3_title">Instant Alerts</h3>
+<p data-i18n="feature3_desc">Receive email notifications the moment a competitor changes their pricing strategy.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h3 data-i18n="feature4_title">Clean Dashboard</h3>
+<p data-i18n="feature4_desc">See all your products, competitors, and price trends in one beautiful, easy-to-understand dashboard.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3 data-i18n="feature5_title">Fast Integration</h3>
+<p data-i18n="feature5_desc">Works with Shopify, WooCommerce, and custom stores. Set up in under 10 minutes.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🔒</div>
+<h3 data-i18n="feature6_title">Secure & Reliable</h3>
+<p data-i18n="feature6_desc">Enterprise-grade security. Your data is encrypted and never shared with third parties.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="mission-section" id="mission">
+<div class="section-container">
+<h2 class="section-title" data-i18n="mission_main_title">Our Mission & Vision</h2>
+<p class="section-subtitle" data-i18n="mission_main_subtitle">Building the future of intelligent e-commerce pricing worldwide</p>
+<div class="mission-grid">
+<div class="mission-card">
+<div class="mission-icon">🎯</div>
+<h3 data-i18n="mission_title">Our Mission</h3>
+<p data-i18n="mission_desc">To democratize competitive pricing intelligence for e-commerce businesses worldwide, enabling every store—from startups to enterprises—to compete effectively in the global marketplace through AI-powered insights and automation.</p>
+</div>
+<div class="mission-card">
+<div class="mission-icon">🔮</div>
+<h3 data-i18n="vision_title">Our Vision</h3>
+<p data-i18n="vision_desc">To become the global standard for e-commerce price optimization, empowering millions of businesses across every continent to make data-driven pricing decisions that maximize revenue while maintaining customer satisfaction.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="values-section">
+<div class="section-container">
+<h2 class="section-title" data-i18n="values_title">What We Care About</h2>
+<p class="section-subtitle" data-i18n="values_subtitle">Our core values drive everything we do</p>
+<div class="values-grid">
+<div class="value-card">
+<div class="value-icon">💡</div>
+<h3 data-i18n="value1_title">Innovation</h3>
+<p data-i18n="value1_desc">We continuously push boundaries with cutting-edge AI technology to solve complex pricing challenges.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">🤝</div>
+<h3 data-i18n="value2_title">Transparency</h3>
+<p data-i18n="value2_desc">Clear pricing, honest communication, and no hidden agendas. Your trust is our foundation.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">⭐</div>
+<h3 data-i18n="value3_title">Customer Success</h3>
+<p data-i18n="value3_desc">Your growth is our success. We're committed to delivering measurable ROI for every client.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">🌍</div>
+<h3 data-i18n="value4_title">Global Impact</h3>
+<p data-i18n="value4_desc">Building solutions that empower businesses across all countries, cultures, and economies to thrive.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+<div class="section-container">
+<h2 class="section-title" data-i18n="how_title">How It Works</h2>
+<p class="section-subtitle" data-i18n="how_subtitle">Get started in 3 simple steps</p>
+<div class="steps-grid">
+<div class="step-card">
+<div class="step-number">1</div>
+<h3 data-i18n="step1_title">Add Your Products</h3>
+<p data-i18n="step1_desc">Connect your store or manually add products you want to track. Takes less than 5 minutes.</p>
+</div>
+<div class="step-card">
+<div class="step-number">2</div>
+<h3 data-i18n="step2_title">Add Competitors</h3>
+<p data-i18n="step2_desc">Enter your competitors' product URLs. Our system automatically tracks their prices for you.</p>
+</div>
+<div class="step-card">
+<div class="step-number">3</div>
+<h3 data-i18n="step3_title">Get Insights</h3>
+<p data-i18n="step3_desc">Receive real-time alerts and AI-powered pricing recommendations. Stay ahead of the competition.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pricing-section" id="pricing">
+<div class="section-container">
+<h2 class="section-title" data-i18n="pricing_title">Simple, Transparent Pricing</h2>
+<p class="section-subtitle" data-i18n="pricing_subtitle">No hidden fees. Cancel anytime. All plans include 14-day free trial.</p>
+<div class="pricing-grid">
+<div class="pricing-card">
+<h3 data-i18n="plan1_name">Starter</h3>
+<div class="price"><span class="price-currency" id="currency1"></span><span id="price1"></span><span class="price-period" data-i18n="price_period">/month</span></div>
+<ul class="pricing-features">
+<li data-i18n="plan1_feat1">10 Products</li>
+<li data-i18n="plan1_feat2">Daily price checks</li>
+<li data-i18n="plan1_feat3">Email alerts</li>
+<li data-i18n="plan1_feat4">Basic dashboard</li>
+<li data-i18n="plan1_feat5">Email support</li>
+</ul>
+<button onclick="scrollTo('waitlist')" class="btn btn-primary" style="width:100%" data-i18n="btn_get_started">Get Started</button>
+</div>
+<div class="pricing-card featured">
+<div class="pricing-badge" data-i18n="pricing_popular">Most Popular</div>
+<h3 data-i18n="plan2_name">Professional</h3>
+<div class="price"><span class="price-currency" id="currency2"></span><span id="price2"></span><span class="price-period" data-i18n="price_period">/month</span></div>
+<ul class="pricing-features">
+<li data-i18n="plan2_feat1">50 Products</li>
+<li data-i18n="plan2_feat2">6-hour price checks</li>
+<li data-i18n="plan2_feat3">Email + SMS alerts</li>
+<li data-i18n="plan2_feat4">Advanced analytics</li>
+<li data-i18n="plan2_feat5">Priority support</li>
+<li data-i18n="plan2_feat6">API access</li>
+</ul>
+<button onclick="scrollTo('waitlist')" class="btn btn-primary" style="width:100%" data-i18n="btn_get_started">Get Started</button>
+</div>
+<div class="pricing-card">
+<h3 data-i18n="plan3_name">Enterprise</h3>
+<div class="price"><span class="price-currency" id="currency3"></span><span id="price3"></span><span class="price-period" data-i18n="price_period">/month</span></div>
+<ul class="pricing-features">
+<li data-i18n="plan3_feat1">Unlimited products</li>
+<li data-i18n="plan3_feat2">Hourly price checks</li>
+<li data-i18n="plan3_feat3">All alert types</li>
+<li data-i18n="plan3_feat4">Custom integrations</li>
+<li data-i18n="plan3_feat5">Dedicated support</li>
+<li data-i18n="plan3_feat6">White-label options</li>
+</ul>
+<button onclick="scrollTo('waitlist')" class="btn btn-primary" style="width:100%" data-i18n="btn_get_started">Get Started</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about-section" id="about">
+<div class="section-container">
+<h2 class="section-title" data-i18n="about_title">About PriceTrack AI</h2>
+<div class="about-content">
+<p data-i18n="about_p1">Founded in 2024, PriceTrack AI was born from a simple observation: e-commerce businesses worldwide were losing millions in revenue due to outdated pricing strategies and manual competitor tracking.</p>
+<p data-i18n="about_p2">Our team of data scientists, engineers, and e-commerce experts came together to build an intelligent solution that levels the playing field. Today, we serve over 10,000 businesses across 150+ countries, helping them optimize pricing strategies and maximize revenue.</p>
+<p data-i18n="about_p3">We're committed to innovation, transparency, and customer success. Every feature we build is designed to deliver measurable ROI and make competitive pricing accessible to businesses of all sizes.</p>
+</div>
+</div>
+</section>
+
+<section class="legal-section" id="terms">
+<div class="section-container">
+<div class="legal-content">
+<h2 class="section-title" data-i18n="terms_title">Terms & Conditions</h2>
+<h3 data-i18n="terms_acceptance">1. Acceptance of Terms</h3>
+<p data-i18n="terms_acceptance_text">By accessing and using PriceTrack AI services, you accept and agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.</p>
+<h3 data-i18n="terms_services">2. Service Description</h3>
+<p data-i18n="terms_services_text">PriceTrack AI provides automated price tracking, competitive intelligence, and AI-powered pricing recommendations for e-commerce businesses. We reserve the right to modify, suspend, or discontinue any part of our service at any time.</p>
+<h3 data-i18n="terms_account">3. Account Responsibilities</h3>
+<p data-i18n="terms_account_text">You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must notify us immediately of any unauthorized use.</p>
+<h3 data-i18n="terms_payment">4. Payment Terms</h3>
+<p data-i18n="terms_payment_text">Subscription fees are billed in advance on a monthly or annual basis. All payments are non-refundable except as required by law. We reserve the right to change our pricing with 30 days notice.</p>
+<h3 data-i18n="terms_data">5. Data Usage</h3>
+<p data-i18n="terms_data_text">We collect and process data as described in our Privacy Policy. You grant us the right to use aggregated, anonymized data for service improvement and analytics.</p>
+<h3 data-i18n="terms_termination">6. Termination</h3>
+<p data-i18n="terms_termination_text">Either party may terminate this agreement at any time. Upon termination, your access to the service will be discontinued and your data will be deleted within 90 days unless otherwise required by law.</p>
+<h3 data-i18n="terms_liability">7. Limitation of Liability</h3>
+<p data-i18n="terms_liability_text">PriceTrack AI is provided "as is" without warranties. We are not liable for any indirect, incidental, or consequential damages arising from your use of our service.</p>
+</div>
+</div>
+</section>
+
+<section class="legal-section" id="privacy">
+<div class="section-container">
+<div class="legal-content">
+<h2 class="section-title" data-i18n="privacy_title">Privacy Policy</h2>
+<h3 data-i18n="privacy_collection">1. Information We Collect</h3>
+<p data-i18n="privacy_collection_text">We collect information you provide directly (email, business details), automatically (usage data, cookies), and from third parties (payment processors, analytics services).</p>
+<h3 data-i18n="privacy_usage">2. How We Use Your Information</h3>
+<ul>
+<li data-i18n="privacy_usage1">Provide and improve our services</li>
+<li data-i18n="privacy_usage2">Send service updates and marketing communications</li>
+<li data-i18n="privacy_usage3">Process payments and prevent fraud</li>
+<li data-i18n="privacy_usage4">Analyze usage patterns and optimize performance</li>
+<li data-i18n="privacy_usage5">Comply with legal obligations</li>
+</ul>
+<h3 data-i18n="privacy_sharing">3. Information Sharing</h3>
+<p data-i18n="privacy_sharing_text">We do not sell your personal information. We share data only with service providers, for legal compliance, or with your explicit consent.</p>
+<h3 data-i18n="privacy_security">4. Data Security</h3>
+<p data-i18n="privacy_security_text">We implement industry-standard security measures including encryption, secure servers, and regular security audits to protect your information.</p>
+<h3 data-i18n="privacy_rights">5. Your Rights</h3>
+<p data-i18n="privacy_rights_text">You have the right to access, correct, delete, or export your personal data. Contact us at privacy@pricetrack.ai to exercise these rights.</p>
+<h3 data-i18n="privacy_cookies">6. Cookies and Tracking</h3>
+<p data-i18n="privacy_cookies_text">We use cookies and similar technologies for authentication, preferences, and analytics. You can control cookies through your browser settings.</p>
+<h3 data-i18n="privacy_international">7. International Transfers</h3>
+<p data-i18n="privacy_international_text">Your data may be processed in countries outside your residence. We ensure appropriate safeguards are in place for all international data transfers.</p>
+</div>
+</div>
+</section>
+
+<section class="cta-section" id="waitlist">
+<div class="cta-content">
+<h2 data-i18n="cta_title">Ready to Stay Ahead of the Competition?</h2>
+<p data-i18n="cta_subtitle">Join 10,000+ e-commerce stores already using PriceTrack AI to optimize their pricing strategy.</p>
+<div class="hero-form">
+<form id="ctaForm">
+<div class="input-group">
+<input type="email" name="user_email" data-i18n-placeholder="email_placeholder" placeholder="Enter your email" required>
+<button type="submit" class="btn btn-primary" id="ctaSubmitBtn"><span id="ctaBtnText" data-i18n="btn_join">Join Waitlist</span></button>
+</div>
+</form>
+<div id="ctaSuccessMessage" class="success-message hidden"></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-container">
+<div class="footer-grid">
+<div class="footer-column">
+<h4 data-i18n="footer_product">Product</h4>
+<ul class="footer-links">
+<li><a onclick="scrollTo('features')" data-i18n="footer_features">Features</a></li>
+<li><a onclick="scrollTo('pricing')" data-i18n="footer_pricing">Pricing</a></li>
+<li><a onclick="scrollTo('how-it-works')" data-i18n="footer_how">How It Works</a></li>
+<li><a data-i18n="footer_integrations">Integrations</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4 data-i18n="footer_company">Company</h4>
+<ul class="footer-links">
+<li><a onclick="scrollTo('about')" data-i18n="footer_about">About Us</a></li>
+<li><a onclick="scrollTo('mission')" data-i18n="footer_mission">Mission & Vision</a></li>
+<li><a data-i18n="footer_careers">Careers</a></li>
+<li><a data-i18n="footer_contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4 data-i18n="footer_legal">Legal</h4>
+<ul class="footer-links">
+<li><a onclick="scrollTo('terms')" data-i18n="footer_terms">Terms & Conditions</a></li>
+<li><a onclick="scrollTo('privacy')" data-i18n="footer_privacy">Privacy Policy</a></li>
+<li><a data-i18n="footer_security">Security</a></li>
+<li><a data-i18n="footer_compliance">Compliance</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4 data-i18n="footer_connect">Connect</h4>
+<ul class="footer-links">
+<li><a data-i18n="footer_twitter">Twitter</a></li>
+<li><a data-i18n="footer_linkedin">LinkedIn</a></li>
+<li><a data-i18n="footer_facebook">Facebook</a></li>
+<li><a data-i18n="footer_blog">Blog</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+    
+<p data-i18n="footer_copyright">© 2025 PriceTrack AI. Built by Joseph Moses. All rights reserved.</p>
+<p data-i18n="footer_tagline">Intelligent Price Optimization for E-Commerce • Global • Trusted by 10,000+ Stores</p>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+const translations={en:{nav_features:"Features",nav_mission:"Mission",nav_how:"How It Works",nav_pricing:"Pricing",nav_about:"About",nav_waitlist:"Join Waitlist",hero_badge:"🚀 Now in Beta - Limited Spots Available",hero_title1:"Never Lose Sales to",hero_title2:"Competitors Again",hero_subtitle:"Automated price tracking and AI-powered recommendations for e-commerce stores. Track competitors in real-time and optimize your pricing strategy instantly.",email_placeholder:"Enter your email",btn_join:"Join Waitlist",btn_get_started:"Get Started",trust_trial:"Free 14-day trial",trust_nocard:"No credit card required",trust_cancel:"Cancel anytime",stats_title:"Trusted Globally",stats_countries:"Countries Worldwide",stats_stores:"E-Commerce Stores",stats_revenue:"Revenue Optimized",stats_uptime:"Platform Uptime",problem_title:"The Problem Every E-Commerce Store Faces",problem_subtitle:"Managing competitive pricing manually is time-consuming, error-prone, and costs you sales",problem1_title:"Wasted Time",problem1_desc:"Spending hours every day manually checking competitor prices across multiple platforms and spreadsheets.",problem2_title:"Lost Revenue",problem2_desc:"Pricing too high loses customers. Pricing too low kills your margins. Finding the sweet spot is nearly impossible manually.",problem3_title:"Slow Reactions",problem3_desc:"By the time you notice competitor price changes, you've already lost valuable sales opportunities.",solution_title:"Automate Your Competitive Intelligence",solution_subtitle:"PriceTrack AI monitors your competitors 24/7 and gives you intelligent pricing recommendations in real-time",feature1_title:"Real-Time Tracking",feature1_desc:"Automatically track competitor prices every 6-12 hours. Never miss a price change again.",feature2_title:"AI Recommendations",feature2_desc:"Get intelligent pricing suggestions based on market data, competitor movements, and your margins.",feature3_title:"Instant Alerts",feature3_desc:"Receive email notifications the moment a competitor changes their pricing strategy.",feature4_title:"Clean Dashboard",feature4_desc:"See all your products, competitors, and price trends in one beautiful, easy-to-understand dashboard.",feature5_title:"Fast Integration",feature5_desc:"Works with Shopify, WooCommerce, and custom stores. Set up in under 10 minutes.",feature6_title:"Secure & Reliable",feature6_desc:"Enterprise-grade security. Your data is encrypted and never shared with third parties.",mission_main_title:"Our Mission & Vision",mission_main_subtitle:"Building the future of intelligent e-commerce pricing worldwide",mission_title:"Our Mission",mission_desc:"To democratize competitive pricing intelligence for e-commerce businesses worldwide, enabling every store—from startups to enterprises—to compete effectively in the global marketplace through AI-powered insights and automation.",vision_title:"Our Vision",vision_desc:"To become the global standard for e-commerce price optimization, empowering millions of businesses across every continent to make data-driven pricing decisions that maximize revenue while maintaining customer satisfaction.",values_title:"What We Care About",values_subtitle:"Our core values drive everything we do",value1_title:"Innovation",value1_desc:"We continuously push boundaries with cutting-edge AI technology to solve complex pricing challenges.",value2_title:"Transparency",value2_desc:"Clear pricing, honest communication, and no hidden agendas. Your trust is our foundation.",value3_title:"Customer Success",value3_desc:"Your growth is our success. We're committed to delivering measurable ROI for every client.",value4_title:"Global Impact",value4_desc:"Building solutions that empower businesses across all countries, cultures, and economies to thrive.",how_title:"How It Works",how_subtitle:"Get started in 3 simple steps",step1_title:"Add Your Products",step1_desc:"Connect your store or manually add products you want to track. Takes less than 5 minutes.",step2_title:"Add Competitors",step2_desc:"Enter your competitors' product URLs. Our system automatically tracks their prices for you.",step3_title:"Get Insights",step3_desc:"Receive real-time alerts and AI-powered pricing recommendations. Stay ahead of the competition.",pricing_title:"Simple, Transparent Pricing",pricing_subtitle:"No hidden fees. Cancel anytime. All plans include 14-day free trial.",pricing_popular:"Most Popular",plan1_name:"Starter",plan1_feat1:"10 Products",plan1_feat2:"Daily price checks",plan1_feat3:"Email alerts",plan1_feat4:"Basic dashboard",plan1_feat5:"Email support",plan2_name:"Professional",plan2_feat1:"50 Products",plan2_feat2:"6-hour price checks",plan2_feat3:"Email + SMS alerts",plan2_feat4:"Advanced analytics",plan2_feat5:"Priority support",plan2_feat6:"API access",plan3_name:"Enterprise",plan3_feat1:"Unlimited products",plan3_feat2:"Hourly price checks",plan3_feat3:"All alert types",plan3_feat4:"Custom integrations",plan3_feat5:"Dedicated support",plan3_feat6:"White-label options",price_period:"/month",about_title:"About PriceTrack AI",about_p1:"Founded in 2024, PriceTrack AI was born from a simple observation: e-commerce businesses worldwide were losing millions in revenue due to outdated pricing strategies and manual competitor tracking.",about_p2:"Notre équipe de data scientists, d'ingénieurs et d'experts e-commerce s'est réunie pour construire une solution intelligente qui égalise les chances. Aujourd'hui, nous servons plus de 10 000 entreprises dans plus de 150 pays, les aidant à optimiser leurs stratégies tarifaires et à maximiser leurs revenus.",about_p3:"Nous sommes engagés dans l'innovation, la transparence et le succès des clients. Chaque fonctionnalité que nous construisons est conçue pour offrir un ROI mesurable et rendre la tarification compétitive accessible aux entreprises de toutes tailles.",terms_title:"Conditions Générales",terms_acceptance:"1. Acceptation des Conditions",terms_acceptance_text:"En accédant et en utilisant les services PriceTrack AI, vous acceptez et acceptez d'être lié par ces Conditions Générales. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser nos services.",terms_services:"2. Description du Service",terms_services_text:"PriceTrack AI fournit un suivi automatique des prix, une intelligence concurrentielle et des recommandations tarifaires alimentées par l'IA pour les entreprises e-commerce. Nous nous réservons le droit de modifier, suspendre ou interrompre toute partie de notre service à tout moment.",terms_account:"3. Responsabilités du Compte",terms_account_text:"Vous êtes responsable du maintien de la confidentialité de vos identifiants de compte et de toutes les activités qui se produisent sous votre compte. Vous devez nous informer immédiatement de toute utilisation non autorisée.",terms_payment:"4. Conditions de Paiement",terms_payment_text:"Les frais d'abonnement sont facturés à l'avance sur une base mensuelle ou annuelle. Tous les paiements sont non remboursables sauf si requis par la loi. Nous nous réservons le droit de modifier nos tarifs avec un préavis de 30 jours.",terms_data:"5. Utilisation des Données",terms_data_text:"Nous collectons et traitons les données comme décrit dans notre Politique de Confidentialité. Vous nous accordez le droit d'utiliser des données agrégées et anonymisées pour l'amélioration du service et l'analyse.",terms_termination:"6. Résiliation",terms_termination_text:"Chaque partie peut résilier cet accord à tout moment. Lors de la résiliation, votre accès au service sera interrompu et vos données seront supprimées dans les 90 jours sauf disposition légale contraire.",terms_liability:"7. Limitation de Responsabilité",terms_liability_text:"PriceTrack AI est fourni \"tel quel\" sans garanties. Nous ne sommes pas responsables des dommages indirects, accessoires ou consécutifs découlant de votre utilisation de notre service.",privacy_title:"Politique de Confidentialité",privacy_collection:"1. Informations Que Nous Collectons",privacy_collection_text:"Nous collectons les informations que vous fournissez directement (email, détails commerciaux), automatiquement (données d'utilisation, cookies) et auprès de tiers (processeurs de paiement, services d'analyse).",privacy_usage:"2. Comment Nous Utilisons Vos Informations",privacy_usage1:"Fournir et améliorer nos services",privacy_usage2:"Envoyer des mises à jour de service et des communications marketing",privacy_usage3:"Traiter les paiements et prévenir la fraude",privacy_usage4:"Analyser les modèles d'utilisation et optimiser les performances",privacy_usage5:"Se conformer aux obligations légales",privacy_sharing:"3. Partage d'Informations",privacy_sharing_text:"Nous ne vendons pas vos informations personnelles. Nous ne partageons les données qu'avec des prestataires de services, pour conformité légale ou avec votre consentement explicite.",privacy_security:"4. Sécurité des Données",privacy_security_text:"Nous mettons en œuvre des mesures de sécurité conformes aux normes de l'industrie, notamment le cryptage, des serveurs sécurisés et des audits de sécurité réguliers pour protéger vos informations.",privacy_rights:"5. Vos Droits",privacy_rights_text:"Vous avez le droit d'accéder, de corriger, de supprimer ou d'exporter vos données personnelles. Contactez-nous à privacy@pricetrack.ai pour exercer ces droits.",privacy_cookies:"6. Cookies et Suivi",privacy_cookies_text:"Nous utilisons des cookies et des technologies similaires pour l'authentification, les préférences et l'analyse. Vous pouvez contrôler les cookies via les paramètres de votre navigateur.",privacy_international:"7. Transferts Internationaux",privacy_international_text:"Vos données peuvent être traitées dans des pays autres que votre résidence. Nous veillons à ce que des garanties appropriées soient en place pour tous les transferts internationaux de données.",cta_title:"Prêt à Garder une Longueur d'Avance?",cta_subtitle:"Rejoignez plus de 10 000 boutiques e-commerce utilisant déjà PriceTrack AI pour optimiser leur stratégie tarifaire.",footer_product:"Produit",footer_features:"Fonctionnalités",footer_pricing:"Tarifs",footer_how:"Comment ça marche",footer_integrations:"Intégrations",footer_company:"Entreprise",footer_about:"À propos",footer_mission:"Mission & Vision",footer_careers:"Carrières",footer_contact:"Contact",footer_legal:"Légal",footer_terms:"Conditions Générales",footer_privacy:"Politique de Confidentialité",footer_security:"Sécurité",footer_compliance:"Conformité",footer_connect:"Connecter",footer_twitter:"Twitter",footer_linkedin:"LinkedIn",footer_facebook:"Facebook",footer_blog:"Blog",footer_copyright:"© 2025 PriceTrack AI. Créé par Joseph Moses. Tous droits réservés.",footer_tagline:"Optimisation Intelligente des Prix pour l'E-Commerce • Mondial • Approuvé par 10 000+ Boutiques"},es:{nav_features:"Características",nav_mission:"Misión",nav_how:"Cómo Funciona",nav_pricing:"Precios",nav_about:"Acerca de",nav_waitlist:"Unirse a la Lista",hero_badge:"🚀 Ahora en Beta - Plazas Limitadas",hero_title1:"Nunca Más Pierda Ventas Por",hero_title2:"Competidores",hero_subtitle:"Seguimiento automatizado de precios y recomendaciones impulsadas por IA para tiendas de comercio electrónico. Rastree competidores en tiempo real y optimice su estrategia de precios al instante.",email_placeholder:"Ingrese su correo electrónico",btn_join:"Unirse a la Lista",btn_get_started:"Comenzar",trust_trial:"Prueba gratuita de 14 días",trust_nocard:"No se requiere tarjeta de crédito",trust_cancel:"Cancele en cualquier momento",stats_title:"Confiado Globalmente",stats_countries:"Países en Todo el Mundo",stats_stores:"Tiendas de E-Commerce",stats_revenue:"Ingresos Optimizados",stats_uptime:"Tiempo de Actividad de la Plataforma",problem_title:"El Problema de Cada Tienda E-Commerce",problem_subtitle:"Administrar precios competitivos manualmente consume tiempo, es propenso a errores y le cuesta ventas",problem1_title:"Tiempo Desperdiciado",problem1_desc:"Pasar horas cada día verificando manualmente los precios de los competidores en múltiples plataformas y hojas de cálculo.",problem2_title:"Ingresos Perdidos",problem2_desc:"Precios altos = clientes perdidos. Precios bajos = márgenes destruidos. Encontrar el punto óptimo es casi imposible manualmente.",problem3_title:"Reacciones Lentas",problem3_desc:"Para cuando note los cambios de precios de los competidores, ya habrá perdido valiosas oportunidades de venta.",solution_title:"Automatice Su Inteligencia Competitiva",solution_subtitle:"PriceTrack AI monitorea a sus competidores 24/7 y le brinda recomendaciones de precios inteligentes en tiempo real",feature1_title:"Seguimiento en Tiempo Real",feature1_desc:"Rastree automáticamente los precios de los competidores cada 6-12 horas. Nunca más pierda un cambio de precio.",feature2_title:"Recomendaciones de IA",feature2_desc:"Obtenga sugerencias de precios inteligentes basadas en datos de mercado, movimientos de competidores y sus márgenes.",feature3_title:"Alertas Instantáneas",feature3_desc:"Reciba notificaciones por correo electrónico en el momento en que un competidor cambie su estrategia de precios.",feature4_title:"Panel Limpio",feature4_desc:"Vea todos sus productos, competidores y tendencias de precios en un panel hermoso y fácil de entender.",feature5_title:"Integración Rápida",feature5_desc:"Funciona con Shopify, WooCommerce y tiendas personalizadas. Configure en menos de 10 minutos.",feature6_title:"Seguro y Confiable",feature6_desc:"Seguridad de nivel empresarial. Sus datos están encriptados y nunca se comparten con terceros.",mission_main_title:"Nuestra Misión y Visión",mission_main_subtitle:"Construyendo el futuro de los precios de comercio electrónico inteligentes en todo el mundo",mission_title:"Nuestra Misión",mission_desc:"Democratizar la inteligencia de precios competitivos para empresas de comercio electrónico en todo el mundo, permitiendo que cada tienda, desde startups hasta empresas, compita efectivamente en el mercado global a través de información y automatización impulsadas por IA.",vision_title:"Nuestra Visión",vision_desc:"Convertirse en el estándar global para la optimización de precios de comercio electrónico, empoderando a millones de empresas en todos los continentes para tomar decisiones de precios basadas en datos que maximicen los ingresos mientras mantienen la satisfacción del cliente.",values_title:"Lo Que Nos Importa",values_subtitle:"Nuestros valores fundamentales impulsan todo lo que hacemos",value1_title:"Innovación",value1_desc:"Continuamente empujamos los límites con tecnología de IA de vanguardia para resolver desafíos complejos de precios.",value2_title:"Transparencia",value2_desc:"Precios claros, comunicación honesta y sin agendas ocultas. Su confianza es nuestro fundamento.",value3_title:"Éxito del Cliente",value3_desc:"Su crecimiento es nuestro éxito. Estamos comprometidos a entregar un ROI medible para cada cliente.",value4_title:"Impacto Global",value4_desc:"Construyendo soluciones que empoderan a empresas en todos los países, culturas y economías para prosperar.",how_title:"Cómo Funciona",how_subtitle:"Comience en 3 simples pasos",step1_title:"Agregue Sus Productos",step1_desc:"Conecte su tienda o agregue manualmente productos que desea rastrear. Toma menos de 5 minutos.",step2_title:"Agregue Competidores",step2_desc:"Ingrese las URLs de productos de sus competidores. Nuestro sistema rastrea automáticamente sus precios por usted.",step3_title:"Obtenga Información",step3_desc:"Reciba alertas en tiempo real y recomendaciones de precios impulsadas por IA. Manténgase adelante de la competencia.",pricing_title:"Precios Simples y Transparentes",pricing_subtitle:"Sin tarifas ocultas. Cancele en cualquier momento. Todos los planes incluyen prueba gratuita de 14 días.",pricing_popular:"Más Popular",plan1_name:"Inicial",plan1_feat1:"10 Productos",plan1_feat2:"Verificaciones de precios diarias",plan1_feat3:"Alertas por correo",plan1_feat4:"Panel básico",plan1_feat5:"Soporte por correo",plan2_name:"Profesional",plan2_feat1:"50 Productos",plan2_feat2:"Verificaciones cada 6 horas",plan2_feat3:"Alertas por correo + SMS",plan2_feat4:"Análisis avanzados",plan2_feat5:"Soporte prioritario",plan2_feat6:"Acceso API",plan3_name:"Empresarial",plan3_feat1:"Productos ilimitados",plan3_feat2:"Verificaciones cada hora",plan3_feat3:"Todos los tipos de alertas",plan3_feat4:"Integraciones personalizadas",plan3_feat5:"Soporte dedicado",plan3_feat6:"Opciones de marca blanca",price_period:"/mes",about_title:"Acerca de PriceTrack AI",about_p1:"Fundada en 2024, PriceTrack AI nació de una simple observación: las empresas de comercio electrónico en todo el mundo estaban perdiendo millones en ingresos debido a estrategias de precios obsoletas y seguimiento manual de competidores.",about_p2:"Nuestro equipo de científicos de datos, ingenieros y expertos en comercio electrónico se unió para construir una solución inteligente que nivela el campo de juego. Hoy, servimos a más de 10,000 empresas en más de 150 países, ayudándolas a optimizar estrategias de precios y maximizar ingresos.",about_p3:"Estamos comprometidos con la innovación, la transparencia y el éxito del cliente. Cada característica que construimos está diseñada para entregar un ROI medible y hacer que los precios competitivos sean accesibles para empresas de todos los tamaños.",terms_title:"Términos y Condiciones",terms_acceptance:"1. Aceptación de Términos",terms_acceptance_text:"Al acceder y usar los servicios de PriceTrack AI, acepta y acuerda estar sujeto a estos Términos y Condiciones. Si no está de acuerdo con estos términos, no use nuestros servicios.",terms_services:"2. Descripción del Servicio",terms_services_text:"PriceTrack AI proporciona seguimiento automatizado de precios, inteligencia competitiva y recomendaciones de precios impulsadas por IA para negocios de comercio electrónico. Nos reservamos el derecho de modificar, suspender o discontinuar cualquier parte de nuestro servicio en cualquier momento.",terms_account:"3. Responsabilidades de la Cuenta",terms_account_text:"Usted es responsable de mantener la confidencialidad de las credenciales de su cuenta y de todas las actividades que ocurran bajo su cuenta. Debe notificarnos inmediatamente de cualquier uso no autorizado.",terms_payment:"4. Términos de Pago",terms_payment_text:"Las tarifas de suscripción se facturan por adelantado mensual o anualmente. Todos los pagos no son reembolsables excepto según lo requiera la ley. Nos reservamos el derecho de cambiar nuestros precios con 30 días de aviso.",terms_data:"5. Uso de Datos",terms_data_text:"Recopilamos y procesamos datos como se describe en nuestra Política de Privacidad. Nos otorga el derecho de usar datos agregados y anonimizados para mejora del servicio y análisis.",terms_termination:"6. Terminación",terms_termination_text:"Cualquiera de las partes puede terminar este acuerdo en cualquier momento. Al terminar, su acceso al servicio se interrumpirá y sus datos se eliminarán dentro de 90 días a menos que la ley lo requiera de otra manera.",terms_liability:"7. Limitación de Responsabilidad",terms_liability_text:"PriceTrack AI se proporciona \"tal cual\" sin garantías. No somos responsables de daños indirectos, incidentales o consecuentes que surjan del uso de nuestro servicio.",privacy_title:"Política de Privacidad",privacy_collection:"1. Información Que Recopilamos",privacy_collection_text:"Recopilamos información que usted proporciona directamente (correo electrónico, detalles comerciales), automáticamente (datos de uso, cookies) y de terceros (procesadores de pagos, servicios de análisis).",privacy_usage:"2. Cómo Usamos Su Información",privacy_usage1:"Proporcionar y mejorar nuestros servicios",privacy_usage2:"Enviar actualizaciones de servicio y comunicaciones de marketing",privacy_usage3:"Procesar pagos y prevenir fraudes",privacy_usage4:"Analizar patrones de uso y optimizar el rendimiento",privacy_usage5:"Cumplir con obligaciones legales",privacy_sharing:"3. Compartir Información",privacy_sharing_text:"No vendemos su información personal. Compartimos datos solo con proveedores de servicios, para cumplimiento legal o con su consentimiento explícito.",privacy_security:"4. Seguridad de Datos",privacy_security_text:"Implementamos medidas de seguridad estándar de la industria que incluyen encriptación, servidores seguros y auditorías de seguridad regulares para proteger su información.",privacy_rights:"5. Sus Derechos",privacy_rights_text:"Tiene derecho a acceder, corregir, eliminar o exportar sus datos personales. Contáctenos en privacy@pricetrack.ai para ejercer estos derechos.",privacy_cookies:"6. Cookies y Rastreo",privacy_cookies_text:"Usamos cookies y tecnologías similares para autenticación, preferencias y análisis. Puede controlar las cookies a través de la configuración de su navegador.",privacy_international:"7. Transferencias Internacionales",privacy_international_text:"Sus datos pueden procesarse en países fuera de su residencia. Nos aseguramos de que se implementen las salvaguardas apropiadas para todas las transferencias internacionales de datos.",cta_title:"¿Listo para Mantenerse Adelante de la Competencia?",cta_subtitle:"Únase a más de 10,000 tiendas de comercio electrónico que ya usan PriceTrack AI para optimizar su estrategia de precios.",footer_product:"Producto",footer_features:"Características",footer_pricing:"Precios",footer_how:"Cómo Funciona",footer_integrations:"Integraciones",footer_company:"Empresa",footer_about:"Acerca de",footer_mission:"Misión y Visión",footer_careers:"Carreras",footer_contact:"Contacto",footer_legal:"Legal",footer_terms:"Términos y Condiciones",footer_privacy:"Política de Privacidad",footer_security:"Seguridad",footer_compliance:"Cumplimiento",footer_connect:"Conectar",footer_twitter:"Twitter",footer_linkedin:"LinkedIn",footer_facebook:"Facebook",footer_blog:"Blog",footer_copyright:"© 2025 PriceTrack AI. Creado por Joseph Moses. Todos los derechos reservados.",footer_tagline:"Optimización Inteligente de Precios para E-Commerce • Global • Confiado por 10,000+ Tiendas"}};const currencyData={US:{symbol:"$",rates:{starter:19,pro:49,enterprise:99}},GB:{symbol:"£",rates:{starter:15,pro:39,enterprise:79}},NG:{symbol:"₦",rates:{starter:28000,pro:72000,enterprise:145000}},FR:{symbol:"€",rates:{starter:18,pro:45,enterprise:92}},ES:{symbol:"€",rates:{starter:18,pro:45,enterprise:92}},DE:{symbol:"€",rates:{starter:18,pro:45,enterprise:92}},CA:{symbol:"$",rates:{starter:25,pro:65,enterprise:130}},AU:{symbol:"$",rates:{starter:29,pro:75,enterprise:149}}};let selectedLang="en",selectedCountry="US";const langSelect=document.getElementById("languageSelect"),countrySelect=document.getElementById("countrySelect"),proceedBtn=document.getElementById("proceedBtn"),langSelector=document.getElementById("languageSelector"),mainContent=document.getElementById("mainContent"),langIndicator=document.getElementById("langIndicator");function enableProceedBtn(){proceedBtn.disabled=!(langSelect.value&&countrySelect.value)}langSelect.addEventListener("change",enableProceedBtn);countrySelect.addEventListener("change",enableProceedBtn);proceedBtn.addEventListener("click",()=>{selectedLang=langSelect.value;selectedCountry=countrySelect.value;langSelector.classList.add("hidden");mainContent.classList.add("visible");updateLanguage();updatePricing();updateLangIndicator()});function updateLanguage(){const t=translations[selectedLang];document.querySelectorAll("[data-i18n]").forEach(e=>{const key=e.getAttribute("data-i18n");t[key]&&(e.textContent=t[key])});document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>{const key=e.getAttribute("data-i18n-placeholder");t[key]&&e.setAttribute("placeholder",t[key])})}function updatePricing(){const c=currencyData[selectedCountry];document.getElementById("currency1").textContent=c.symbol;document.getElementById("currency2").textContent=c.symbol;document.getElementById("currency3").textContent=c.symbol;document.getElementById("price1").textContent=c.rates.starter.toLocaleString();document.getElementById("price2").textContent=c.rates.pro.toLocaleString();document.getElementById("price3").textContent=c.rates.enterprise.toLocaleString()}function updateLangIndicator(){const flags={en:"🇬🇧",fr:"🇫🇷",es:"🇪🇸"};const langCodes={en:"EN",fr:"FR",es:"ES"};langIndicator.innerHTML=`${flags[selectedLang]} ${langCodes[selectedLang]}`}const themeToggle=document.getElementById("themeToggle"),body=document.body;themeToggle.addEventListener("click",()=>{if(body.classList.contains("light")){body.classList.remove("light");body.classList.add("dark");themeToggle.textContent="☀️";localStorage.setItem("theme","dark")}else{body.classList.remove("dark");body.classList.add("light");themeToggle.textContent="🌙";localStorage.setItem("theme","light")}});const savedTheme=localStorage.getItem("theme")||"light";if(savedTheme==="dark"){body.classList.remove("light");body.classList.add("dark");themeToggle.textContent="☀️"}function scrollTo(id){const el=document.getElementById(id);if(el){window.scrollTo({top:el.offsetTop-80,behavior:"smooth"})}}function handleFormSubmit(form,btnId,textId,msgId){form.addEventListener("submit",e=>{e.preventDefault();const btn=document.getElementById(btnId),txt=document.getElementById(textId),msg=document.getElementById(msgId);txt.innerHTML='<span class="spinner"></span>';btn.disabled=true;msg.classList.add("hidden");setTimeout(()=>{form.reset();const t=translations[selectedLang];msg.textContent="🎉 "+(t.success_msg||"Success! You're on the waitlist. We'll notify you when we launch!");msg.classList.remove("hidden");msg.classList.add("success");txt.textContent=t.btn_join||"Join Waitlist";btn.disabled=false;setTimeout(()=>msg.classList.add("hidden"),5000)},1500)})}handleFormSubmit(document.getElementById("waitlistForm"),"submitBtn","btnText","successMessage");handleFormSubmit(document.getElementById("ctaForm"),"ctaSubmitBtn","ctaBtnText","ctaSuccessMessage");
+</script>
+</body>
+</html> 10,000 businesses across 150+ countries, helping them optimize pricing strategies and maximize revenue.",about_p3:"We're committed to innovation, transparency, and customer success. Every feature we build is designed to deliver measurable ROI and make competitive pricing accessible to businesses of all sizes.",terms_title:"Terms & Conditions",terms_acceptance:"1. Acceptance of Terms",terms_acceptance_text:"By accessing and using PriceTrack AI services, you accept and agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.",terms_services:"2. Service Description",terms_services_text:"PriceTrack AI provides automated price tracking, competitive intelligence, and AI-powered pricing recommendations for e-commerce businesses. We reserve the right to modify, suspend, or discontinue any part of our service at any time.",terms_account:"3. Account Responsibilities",terms_account_text:"You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must notify us immediately of any unauthorized use.",terms_payment:"4. Payment Terms",terms_payment_text:"Subscription fees are billed in advance on a monthly or annual basis. All payments are non-refundable except as required by law. We reserve the right to change our pricing with 30 days notice.",terms_data:"5. Data Usage",terms_data_text:"We collect and process data as described in our Privacy Policy. You grant us the right to use aggregated, anonymized data for service improvement and analytics.",terms_termination:"6. Termination",terms_termination_text:"Either party may terminate this agreement at any time. Upon termination, your access to the service will be discontinued and your data will be deleted within 90 days unless otherwise required by law.",terms_liability:"7. Limitation of Liability",terms_liability_text:"PriceTrack AI is provided \"as is\" without warranties. We are not liable for any indirect, incidental, or consequential damages arising from your use of our service.",privacy_title:"Privacy Policy",privacy_collection:"1. Information We Collect",privacy_collection_text:"We collect information you provide directly (email, business details), automatically (usage data, cookies), and from third parties (payment processors, analytics services).",privacy_usage:"2. How We Use Your Information",privacy_usage1:"Provide and improve our services",privacy_usage2:"Send service updates and marketing communications",privacy_usage3:"Process payments and prevent fraud",privacy_usage4:"Analyze usage patterns and optimize performance",privacy_usage5:"Comply with legal obligations",privacy_sharing:"3. Information Sharing",privacy_sharing_text:"We do not sell your personal information. We share data only with service providers, for legal compliance, or with your explicit consent.",privacy_security:"4. Data Security",privacy_security_text:"We implement industry-standard security measures including encryption, secure servers, and regular security audits to protect your information.",privacy_rights:"5. Your Rights",privacy_rights_text:"You have the right to access, correct, delete, or export your personal data. Contact us at privacy@pricetrack.ai to exercise these rights.",privacy_cookies:"6. Cookies and Tracking",privacy_cookies_text:"We use cookies and similar technologies for authentication, preferences, and analytics. You can control cookies through your browser settings.",privacy_international:"7. International Transfers",privacy_international_text:"Your data may be processed in countries outside your residence. We ensure appropriate safeguards are in place for all international data transfers.",cta_title:"Ready to Stay Ahead of the Competition?",cta_subtitle:"Join 10,000+ e-commerce stores already using PriceTrack AI to optimize their pricing strategy.",footer_product:"Product",footer_features:"Features",footer_pricing:"Pricing",footer_how:"How It Works",footer_integrations:"Integrations",footer_company:"Company",footer_about:"About Us",footer_mission:"Mission & Vision",footer_careers:"Careers",footer_contact:"Contact",footer_legal:"Legal",footer_terms:"Terms & Conditions",footer_privacy:"Privacy Policy",footer_security:"Security",footer_compliance:"Compliance",footer_connect:"Connect",footer_twitter:"Twitter",footer_linkedin:"LinkedIn",footer_facebook:"Facebook",footer_blog:"Blog",footer_copyright:"© 2025 PriceTrack AI. Built by Joseph Moses. All rights reserved.",footer_tagline:"Intelligent Price Optimization for E-Commerce • Global • Trusted by 10,000+ Stores"},fr:{nav_features:"Fonctionnalités",nav_mission:"Mission",nav_how:"Comment ça marche",nav_pricing:"Tarifs",nav_about:"À propos",nav_waitlist:"Rejoindre la liste",hero_badge:"🚀 Maintenant en Bêta - Places Limitées",hero_title1:"Ne Perdez Plus de Ventes Face aux",hero_title2:"Concurrents",hero_subtitle:"Suivi automatique des prix et recommandations alimentées par l'IA pour les boutiques e-commerce. Suivez vos concurrents en temps réel et optimisez votre stratégie tarifaire instantanément.",email_placeholder:"Entrez votre email",btn_join:"Rejoindre la liste",btn_get_started:"Commencer",trust_trial:"Essai gratuit de 14 jours",trust_nocard:"Aucune carte de crédit requise",trust_cancel:"Annulez à tout moment",stats_title:"Reconnu Mondialement",stats_countries:"Pays dans le monde",stats_stores:"Boutiques E-Commerce",stats_revenue:"Revenus Optimisés",stats_uptime:"Disponibilité de la plateforme",problem_title:"Le Problème de Chaque Boutique E-Commerce",problem_subtitle:"La gestion manuelle des prix compétitifs prend du temps, est sujette aux erreurs et vous coûte des ventes",problem1_title:"Temps Perdu",problem1_desc:"Passer des heures chaque jour à vérifier manuellement les prix des concurrents sur plusieurs plateformes et feuilles de calcul.",problem2_title:"Revenus Perdus",problem2_desc:"Prix trop élevés = perte de clients. Prix trop bas = marges détruites. Trouver le point d'équilibre est presque impossible manuellement.",problem3_title:"Réactions Lentes",problem3_desc:"Le temps de remarquer les changements de prix des concurrents, vous avez déjà perdu de précieuses opportunités de vente.",solution_title:"Automatisez Votre Intelligence Concurrentielle",solution_subtitle:"PriceTrack AI surveille vos concurrents 24h/24 et 7j/7 et vous donne des recommandations de prix intelligentes en temps réel",feature1_title:"Suivi en Temps Réel",feature1_desc:"Suivez automatiquement les prix des concurrents toutes les 6-12 heures. Ne manquez plus jamais un changement de prix.",feature2_title:"Recommandations IA",feature2_desc:"Obtenez des suggestions de prix intelligentes basées sur les données du marché, les mouvements des concurrents et vos marges.",feature3_title:"Alertes Instantanées",feature3_desc:"Recevez des notifications par email dès qu'un concurrent change sa stratégie tarifaire.",feature4_title:"Tableau de Bord Clair",feature4_desc:"Visualisez tous vos produits, concurrents et tendances de prix dans un tableau de bord beau et facile à comprendre.",feature5_title:"Intégration Rapide",feature5_desc:"Fonctionne avec Shopify, WooCommerce et les boutiques personnalisées. Configuration en moins de 10 minutes.",feature6_title:"Sécurisé & Fiable",feature6_desc:"Sécurité de niveau entreprise. Vos données sont cryptées et jamais partagées avec des tiers.",mission_main_title:"Notre Mission & Vision",mission_main_subtitle:"Construire l'avenir de la tarification e-commerce intelligente dans le monde entier",mission_title:"Notre Mission",mission_desc:"Démocratiser l'intelligence tarifaire concurrentielle pour les entreprises e-commerce du monde entier, permettant à chaque boutique - des startups aux entreprises - de rivaliser efficacement sur le marché mondial grâce à des informations et une automatisation alimentées par l'IA.",vision_title:"Notre Vision",vision_desc:"Devenir la norme mondiale pour l'optimisation des prix e-commerce, permettant à des millions d'entreprises sur tous les continents de prendre des décisions tarifaires basées sur les données qui maximisent les revenus tout en maintenant la satisfaction client.",values_title:"Ce Qui Nous Tient à Cœur",values_subtitle:"Nos valeurs fondamentales guident tout ce que nous faisons",value1_title:"Innovation",value1_desc:"Nous repoussons continuellement les limites avec une technologie IA de pointe pour résoudre des défis tarifaires complexes.",value2_title:"Transparence",value2_desc:"Tarification claire, communication honnête et aucun agenda caché. Votre confiance est notre fondation.",value3_title:"Succès Client",value3_desc:"Votre croissance est notre succès. Nous nous engageons à fournir un ROI mesurable pour chaque client.",value4_title:"Impact Mondial",value4_desc:"Construire des solutions qui permettent aux entreprises de tous les pays, cultures et économies de prospérer.",how_title:"Comment Ça Marche",how_subtitle:"Commencez en 3 étapes simples",step1_title:"Ajoutez Vos Produits",step1_desc:"Connectez votre boutique ou ajoutez manuellement les produits que vous souhaitez suivre. Prend moins de 5 minutes.",step2_title:"Ajoutez les Concurrents",step2_desc:"Entrez les URL des produits de vos concurrents. Notre système suit automatiquement leurs prix pour vous.",step3_title:"Obtenez des Insights",step3_desc:"Recevez des alertes en temps réel et des recommandations de prix alimentées par l'IA. Gardez une longueur d'avance sur la concurrence.",pricing_title:"Tarifs Simples et Transparents",pricing_subtitle:"Aucun frais caché. Annulez à tout moment. Tous les plans incluent un essai gratuit de 14 jours.",pricing_popular:"Le Plus Populaire",plan1_name:"Débutant",plan1_feat1:"10 Produits",plan1_feat2:"Vérifications quotidiennes des prix",plan1_feat3:"Alertes email",plan1_feat4:"Tableau de bord basique",plan1_feat5:"Support email",plan2_name:"Professionnel",plan2_feat1:"50 Produits",plan2_feat2:"Vérifications toutes les 6 heures",plan2_feat3:"Alertes email + SMS",plan2_feat4:"Analyses avancées",plan2_feat5:"Support prioritaire",plan2_feat6:"Accès API",plan3_name:"Entreprise",plan3_feat1:"Produits illimités",plan3_feat2:"Vérifications horaires",plan3_feat3:"Tous types d'alertes",plan3_feat4:"Intégrations personnalisées",plan3_feat5:"Support dédié",plan3_feat6:"Options marque blanche",price_period:"/mois",about_title:"À Propos de PriceTrack AI",about_p1:"Fondée en 2024, PriceTrack AI est née d'une simple observation : les entreprises e-commerce du monde entier perdaient des millions de revenus en raison de stratégies tarifaires obsolètes et de suivi manuel des concurrents.",about_p2:"Notre équipe de data scientists, d'ingénieurs et d'experts e-commerce s'est réunie pour construire une solution intelligente qui égalise les chances. Aujourd'hui, nous servons plus

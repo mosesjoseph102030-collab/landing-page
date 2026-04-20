@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PriceSense — Landing</title>
+<style>
+  :root{
+    --bg:#030612; --card:#071029; --muted:#9fb7c9; --accent:#00e08a; --glass: rgba(255,255,255,0.04);
+    --light-bg:#f6f8fb; --light-card:#ffffff; --light-text:#0b1220;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#e6f9f3; -webkit-font-smoothing:antialiased;}
+  .page{min-height:100vh; display:flex; flex-direction:column;}
+  /* ---------- selector screen ---------- */
+  .selector-wrap{display:flex;align-items:center;justify-content:center;padding:48px;}
+  .selector{width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08)); border-radius:12px; padding:28px; box-shadow:0 12px 40px rgba(2,8,23,.6); border:1px solid rgba(255,255,255,0.03);}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:8px;}
+  select, button, input[type="email"]{font-size:15px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;min-width:180px;}
+  .controls{display:flex;gap:12px;margin-top:18px;align-items:center;}
+  .next-btn{background:var(--accent);color:#001218;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 8px 26px rgba(0,224,138,.12);transition:transform .15s,box-shadow .15s;opacity:.9}
+  .next-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+  .small{font-size:13px;color:var(--muted)}
+  /* ---------- header / nav ---------- */
+  header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent;position:sticky;top:0;z-index:30;}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#0066ff,#7a00ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+  .brand h1{margin:0;font-size:18px;letter-spacing:.2px}
+  nav.topnav{display:flex;gap:12px;align-items:center}
+  .nav-link{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .15s}
+  .nav-link:hover{color:white;background:rgba(255,255,255,0.02);transform:translateY(-3px)}
+  .theme-toggle{cursor:pointer;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+  /* ---------- hero ---------- */
+  .hero{display:flex;gap:26px;align-items:center;justify-content:space-between;padding:48px;max-width:1200px;margin:18px auto;width:calc(100% - 48px);}
+  .hero-left{max-width:680px}
+  .eyebrow{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,0.2);color:var(--muted);font-weight:600;letter-spacing:.6px;margin-bottom:18px}
+  h2.title{font-size:36px;margin:6px 0 12px;line-height:1.02;color:#dffdf0;text-shadow:0 6px 30px rgba(0,224,138,.04)}
+  p.lead{color:var(--muted);font-size:16px;line-height:1.6}
+  .cta-row{margin-top:22px;display:flex;gap:12px}
+  .cta{background:var(--accent);color:#01131a;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;border:0}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:12px 16px;border-radius:10px}
+  /* floating robot (decor) */
+  .float-decor{width:220px;height:220px;border-radius:14px;background:linear-gradient(180deg,rgba(0,255,150,0.06),rgba(0,0,0,0.14));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 40px rgba(0,224,138,.02)}
+  .robot{width:90px;height:90px;border-radius:16px;background:linear-gradient(135deg,#00d39b,#00a2ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#00121a;transform:translateY(0);animation:float 4s ease-in-out infinite}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+  /* ---------- features / three-col ---------- */
+  .three{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}
+  .card{flex:1 1 260px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 28px rgba(2,6,23,.6)}
+  .card h3{margin:0;color:#bfffe0}
+  .card p{color:var(--muted);font-size:14px}
+  /* ---------- table / dashboard preview ---------- */
+  .table-preview{margin-top:26px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);overflow:auto}
+  table{width:100%;border-collapse:collapse;color:#dffdf0}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:14px}
+  th{color:#cbeee0}
+  .badge{display:inline-block;padding:6px 9px;border-radius:999px;font-weight:700}
+  .cheap{background:#052f0f;color:#9ff3b9}
+  .exp{background:#301316;color:#ffb3b3}
+  .same{background:#102433;color:#c9f0ff}
+  /* ---------- sections ---------- */
+  section{max-width:1100px;margin:22px auto;padding:18px}
+  .muted{color:var(--muted)}
+  .fade-in{animation:fadeIn .6s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* ---------- waitlist form ---------- */
+  .form-card{max-width:520px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.04));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  .form-row{display:flex;gap:8px;flex-wrap:wrap}
+  input[type="email"], input[type="text"]{width:100%;box-sizing:border-box}
+  .submit{background:#0058ff;color:white;border:0;padding:12px 16px;border-radius:10px;cursor:pointer}
+  /* ---------- footer ---------- */
+  footer{padding:28px;text-align:center;color:var(--muted);font-size:14px}
+  /* ---------- mobile ---------- */
+  @media (max-width:860px){
+    .hero{flex-direction:column;align-items:flex-start;padding:28px}
+    .float-decor{order:-1;margin-bottom:12px}
+    nav.topnav{display:none}
+    .selector{padding:18px}
+    header.site-header{padding:12px}
+  }
+  /* ---------- LIGHT THEME ---------- */
+  .light{--bg:var(--light-bg); --card:var(--light-card); --muted:#345; --accent:#007f3f; color:var(--light-text)}
+  .light .selector{box-shadow:0 10px 30px rgba(2,6,23,0.04)}
+  /* simple tiny animations for hovering buttons */
+  .nav-link.is-active{color:white}
+  .glow-on-hover:hover{box-shadow:0 14px 40px rgba(0,224,138,.12);transform:translateY(-4px)}
+</style>
+</head>
+<body class="page">
+  <!-- SELECTOR SCREEN -->
+  <div id="selectorScreen" class="selector-wrap">
+    <div class="selector fade-in" role="dialog" aria-label="Choose country and language">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <div style="font-weight:800;font-size:18px">Welcome to PriceSense</div>
+          <div class="small">Pick country & language to continue</div>
+        </div>
+        <div class="small muted">No account needed — demo</div>
+      </div>
+
+      <div class="row" style="margin-bottom:10px">
+        <div style="flex:1;min-width:220px">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="">Select country</option>
+          </select>
+        </div>
+
+        <div style="flex:1;min-width:220px">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="">Select language</option>
+            <option value="en">English (EN)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="es">Español (ES)</option>
+          </select>
+        </div>
+
+        <div style="flex:1;min-width:220px">
+          <label for="currencyPreview">Currency (preview)</label>
+          <input id="currencyPreview" readonly value="—" />
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <div class="small muted">You can change language later</div>
+        <div class="controls">
+          <button id="nextBtn" class="next-btn" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (hidden initially) -->
+  <div id="mainContent" style="display:none">
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <h1 style="margin:0">PriceSense</h1>
+          <div class="small muted" id="headerSub">Smart price automation</div>
+        </div>
+      </div>
+
+      <nav class="topnav" id="topnav">
+        <a class="nav-link" href="#home" data-link>Home</a>
+        <a class="nav-link" href="#about" data-link>About</a>
+        <a class="nav-link" href="#terms" data-link>Terms</a>
+        <a class="nav-link" href="#mission" data-link>Mission</a>
+        <a class="nav-link" href="#waitlist" data-link>Waitlist</a>
+      </nav>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <div id="currencyBadge" class="small muted">USD</div>
+        <div id="themeToggle" class="theme-toggle small">🌙</div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero fade-in">
+        <div class="hero-left">
+          <div class="eyebrow" id="eyebrowText">Automate pricing</div>
+          <h2 class="title" id="heroTitle">Automate your e-commerce prices with intelligence</h2>
+          <p class="lead" id="heroLead">Track competitors, set simple rules, and update prices automatically. Save time — win more sales.</p>
+
+          <div class="cta-row">
+            <button class="cta glow-on-hover" id="joinBtn">Join Waitlist</button>
+            <button class="ghost" id="demoBtn">See Dashboard Preview</button>
+          </div>
+
+          <div class="three" style="margin-top:18px">
+            <div class="card">
+              <h3 id="f1">Competitor Scraping</h3>
+              <p id="f1p" class="muted">Add competitor product URLs and monitor price changes every 6–12 hours.</p>
+            </div>
+            <div class="card">
+              <h3 id="f2">Pricing Suggestions</h3>
+              <p id="f2p" class="muted">Simple rules suggest price increases, decreases, or keep same.</p>
+            </div>
+            <div class="card">
+              <h3 id="f3">Email Alerts</h3>
+              <p id="f3p" class="muted">Get notified when competitors change prices.</p>
+            </div>
+          </div>
+
+          <div class="table-preview" style="margin-top:18px">
+            <table aria-label="dashboard preview">
+              <thead><tr><th>Product</th><th>Your price</th><th>Competitor</th><th>Last</th><th>Status</th></tr></thead>
+              <tbody id="previewRows">
+                <tr><td>Blue Jeans</td><td id="p1your">$49</td><td id="p1comp">$45</td><td>2h ago</td><td><span class="badge cheap">cheaper</span></td></tr>
+                <tr><td>Black Tee</td><td>$19</td><td>$19</td><td>6h</td><td><span class="badge same">same</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="float-decor" aria-hidden="true">
+          <div class="robot">🤖</div>
+        </div>
+      </section>
+
+      <section id="about" class="fade-in">
+        <h3 id="aboutTitle">About PriceSense</h3>
+        <p id="aboutText" class="muted">We help small stores automate pricing so they can compete with big retailers.</p>
+      </section>
+
+      <section id="terms" class="fade-in">
+        <h3 id="termsTitle">Terms & Conditions (summary)</h3>
+        <p class="muted" id="termsText">Demo product. No liability in demo mode. See full terms when you sign up.</p>
+      </section>
+
+      <section id="mission" class="fade-in">
+        <h3 id="missionTitle">Mission & Vision</h3>
+        <p id="missionText" class="muted">Make pricing automation affordable and easy for SMEs worldwide.</p>
+      </section>
+
+      <section id="waitlist" class="fade-in">
+        <h3 id="waitlistTitle">Join Waitlist</h3>
+        <div class="form-card">
+          <form id="waitlistForm">
+            <div class="form-row" style="margin-bottom:8px">
+              <input type="text" id="wlName" placeholder="Your name (optional)" />
+            </div>
+            <div class="form-row" style="margin-bottom:8px">
+              <input type="email" id="wlEmail" placeholder="Email address" required />
+            </div>
+            <div class="form-row" style="margin-bottom:12px">
+              <input type="text" id="wlShop" placeholder="Shopify / WooCommerce URL (optional)" />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="submit" class="submit">Save to Waitlist</button>
+              <div id="wlMsg" class="small muted" style="margin-left:12px"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div id="footerText">© <span id="year"></span> PriceSense — Built to automate prices for small stores</div>
+    </footer>
+  </div>
+
+<script>
+/* ---------- Data: countries, currencies, translations ---------- */
+const countries = [
+  { code: 'NG', name: 'Nigeria', currency: 'NGN', symbol: '₦', locales: ['en'] },
+  { code: 'US', name: 'United States', currency: 'USD', symbol: '$', locales: ['en'] },
+  { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', locales: ['en'] },
+  { code: 'EU', name: 'European Union', currency: 'EUR', symbol: '€', locales: ['en','fr','es'] },
+  { code: 'IN', name: 'India', currency: 'INR', symbol: '₹', locales: ['en'] }
+];
+
+const translations = {
+  en: {
+    eyebrow: "Automate pricing",
+    title: "Automate your e-commerce prices with intelligence",
+    lead: "Track competitors, set simple rules, and update prices automatically. Save time — win more sales.",
+    f1: "Competitor Scraping",
+    f1p: "Add competitor product URLs and monitor price changes every 6–12 hours.",
+    f2: "Pricing Suggestions",
+    f2p: "Simple rules suggest price increases, decreases, or keep same.",
+    f3: "Email Alerts",
+    f3p: "Get notified when competitors change prices.",
+    aboutTitle: "About PriceSense",
+    aboutText: "We help small stores automate pricing so they can compete with big retailers.",
+    termsTitle: "Terms & Conditions (summary)",
+    termsText: "Demo product. No liability in demo mode. See full terms when you sign up.",
+    missionTitle: "Mission & Vision",
+    missionText: "Make pricing automation affordable and easy for SMEs worldwide.",
+    joinWaitlist: "Join Waitlist",
+    waitlistSaved: "Saved — thank you!"
+  },
+  fr: {
+    eyebrow: "Automatiser les prix",
+    title: "Automatisez vos prix e-commerce avec intelligence",
+    lead: "Surveillez les concurrents, définissez des règles simples et mettez à jour les prix automatiquement.",
+    f1: "Scraping concurrent",
+    f1p: "Ajoutez les URL produits concurrents et suivez les changements de prix toutes les 6–12 heures.",
+    f2: "Suggestions de prix",
+    f2p: "Des règles simples suggèrent d'augmenter, réduire ou garder le même prix.",
+    f3: "Alertes email",
+    f3p: "Recevez une alerte quand un concurrent change son prix.",
+    aboutTitle: "À propos de PriceSense",
+    aboutText: "Nous aidons les petites boutiques à automatiser les prix pour rivaliser avec les grands.",
+    termsTitle: "Conditions (résumé)",
+    termsText: "Produit démo. Aucune responsabilité en mode démo. Voir les conditions complètes.",
+    missionTitle: "Mission & Vision",
+    missionText: "Rendre l'automatisation des prix abordable et simple pour les PME du monde entier.",
+    joinWaitlist: "S'inscrire",
+    waitlistSaved: "Enregistré — merci !"
+  },
+  es: {
+    eyebrow: "Automatizar precios",
+    title: "Automatiza tus precios de e-commerce con inteligencia",
+    lead: "Controla competidores, establece reglas y actualiza precios automáticamente.",
+    f1: "Rastreo de competidores",
+    f1p: "Agrega URL de productos competidores y monitorea cambios cada 6–12 horas.",
+    f2: "Sugerencias de precios",
+    f2p: "Reglas simples sugieren subir, bajar o mantener el precio.",
+    f3: "Alertas por email",
+    f3p: "Recibe una alerta cuando un competidor cambia su precio.",
+    aboutTitle: "Sobre PriceSense",
+    aboutText: "Ayudamos a pequeñas tiendas a automatizar precios para competir con grandes minoristas.",
+    termsTitle: "Términos y Condiciones (resumen)",
+    termsText: "Producto demo. Sin responsabilidad en modo demo. Ver términos completos.",
+    missionTitle: "Misión & Visión",
+    missionText: "Hacer la automatización de precios accesible y fácil para pymes en todo el mundo.",
+    joinWaitlist: "Unirse",
+    waitlistSaved: "Guardado — ¡gracias!"
+  }
+};
+
+/* ---------- UI refs ---------- */
+const countryEl = document.getElementById('country');
+const langEl = document.getElementById('language');
+const currencyPreview = document.getElementById('currencyPreview');
+const nextBtn = document.getElementById('nextBtn');
+const selectorScreen = document.getElementById('selectorScreen');
+const mainContent = document.getElementById('mainContent');
+
+const headerSub = document.getElementById('headerSub');
+const eyebrowText = document.getElementById('eyebrowText');
+const heroTitle = document.getElementById('heroTitle');
+const heroLead = document.getElementById('heroLead');
+const f1 = document.getElementById('f1'), f1p = document.getElementById('f1p');
+const f2 = document.getElementById('f2'), f2p = document.getElementById('f2p');
+const f3 = document.getElementById('f3'), f3p = document.getElementById('f3p');
+const aboutTitle = document.getElementById('aboutTitle'), aboutText = document.getElementById('aboutText');
+const termsTitle = document.getElementById('termsTitle'), termsText = document.getElementById('termsText');
+const missionTitle = document.getElementById('missionTitle'), missionText = document.getElementById('missionText');
+const joinBtn = document.getElementById('joinBtn');
+const currencyBadge = document.getElementById('currencyBadge');
+const yearEl = document.getElementById('year');
+const waitlistForm = document.getElementById('waitlistForm');
+const wlMsg = document.getElementById('wlMsg');
+const themeToggle = document.getElementById('themeToggle');
+
+yearEl.textContent = new Date().getFullYear();
+
+/* ---------- populate countries ---------- */
+function populateCountries(){
+  countries.forEach(c=>{
+    const opt = document.createElement('option'); opt.value = c.code; opt.textContent = `${c.name} (${c.code})`;
+    countryEl.appendChild(opt);
+  });
+}
+populateCountries();
+
+/* ---------- helpers ---------- */
+function findCountry(code){ return countries.find(c=>c.code===code); }
+function setCurrencyPreview(code){
+  const c = findCountry(code);
+  if(!c){ currencyPreview.value = '—'; currencyBadge.textContent = ''; } else { currencyPreview.value = `${c.symbol} (${c.currency})`; currencyBadge.textContent = c.currency; }
+}
+function enableNextIfReady(){
+  nextBtn.disabled = !(countryEl.value && langEl.value);
+}
+
+/* wire changes */
+countryEl.addEventListener('change', ()=>{ setCurrencyPreview(countryEl.value); enableNextIfReady(); });
+langEl.addEventListener('change', ()=>{ enableNextIfReady(); });
+
+/* ---------- Next button: store user selection and show main content ---------- */
+nextBtn.addEventListener('click', ()=>{
+  if(!countryEl.value || !langEl.value) return;
+  // Save selection to localStorage for later
+  const user = { country: countryEl.value, lang: langEl.value };
+  localStorage.setItem('priceSense_user', JSON.stringify(user));
+  // Apply translations & currency, then show main content
+  applyTranslations(user.lang);
+  setCurrencyPreview(user.country);
+  // hide selector, show app
+  selectorScreen.style.display = 'none';
+  mainContent.style.display = 'block';
+  // small scroll to top
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- apply translations from selected language ---------- */
+function applyTranslations(lang){
+  const t = translations[lang] || translations['en'];
+  eyebrowText.textContent = t.eyebrow;
+  heroTitle.textContent = t.title;
+  heroLead.textContent = t.lead;
+  f1.textContent = t.f1; f1p.textContent = t.f1p;
+  f2.textContent = t.f2; f2p.textContent = t.f2p;
+  f3.textContent = t.f3; f3p.textContent = t.f3p;
+  aboutTitle.textContent = t.aboutTitle; aboutText.textContent = t.aboutText;
+  termsTitle.textContent = t.termsTitle; termsText.textContent = t.termsText;
+  missionTitle.textContent = t.missionTitle; missionText.textContent = t.missionText;
+  joinBtn.textContent = t.joinWaitlist;
+  // update header sub to show chosen country/language
+  const stored = JSON.parse(localStorage.getItem('priceSense_user') || '{}');
+  headerSub.textContent = stored.country ? `${stored.country} • ${lang.toUpperCase()}` : 'Smart price automation';
+}
+
+/* ---------- initial: if user already selected before ---------- */
+(function tryRestore(){
+  const raw = localStorage.getItem('priceSense_user');
+  if(raw){
+    try{
+      const u = JSON.parse(raw);
+      if(u.country) countryEl.value = u.country;
+      if(u.lang) langEl.value = u.lang;
+      setCurrencyPreview(countryEl.value);
+      enableNextIfReady();
+      // optionally auto-move to app (if you want)
+      // For safety, we keep selector visible until user clicks Next
+    }catch(e){}
+  }
+})();
+
+/* ---------- waitlist form handling ---------- */
+waitlistForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('wlName').value.trim();
+  const email = document.getElementById('wlEmail').value.trim();
+  const shop = document.getElementById('wlShop').value.trim();
+  if(!email || !/^\S+@\S+\.\S+$/.test(email)){ wlMsg.textContent = 'Enter a valid email'; return; }
+  const saved = JSON.parse(localStorage.getItem('priceSense_waitlist') || '[]');
+  saved.push({ name, email, shop, time: new Date().toISOString(), user: JSON.parse(localStorage.getItem('priceSense_user')||'{}') });
+  localStorage.setItem('priceSense_waitlist', JSON.stringify(saved));
+  wlMsg.textContent = translations[ (JSON.parse(localStorage.getItem('priceSense_user')||'{}')).lang || 'en' ].waitlistSaved || 'Saved';
+  waitlistForm.reset();
+});
+
+/* ---------- nav clicks smooth ---------- */
+document.querySelectorAll('[data-link]').forEach(a=>{
+  a.addEventListener('click', (ev)=>{
+    ev.preventDefault();
+    const target = a.getAttribute('href').replace('#','');
+    const el = document.getElementById(target);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* ---------- demo buttons ---------- */
+document.getElementById('demoBtn').addEventListener('click', ()=>{
+  // quick scroll to table preview
+  document.querySelector('.table-preview').scrollIntoView({behavior:'smooth'});
+});
+joinBtn.addEventListener('click', ()=>{
+  document.getElementById('waitlist').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- theme toggle (light/dark) ---------- */
+let isLight = false;
+function updateTheme(){
+  if(isLight){ document.documentElement.classList.add('light'); themeToggle.textContent = '🌙'; }
+  else { document.documentElement.classList.remove('light'); themeToggle.textContent = '☀️'; }
+}
+themeToggle.addEventListener('click', ()=>{
+  isLight = !isLight;
+  updateTheme();
+});
+
+/* ---------- small accessibility: enable Next via Enter when selects chosen ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' && document.activeElement && (document.activeElement === countryEl || document.activeElement === langEl)){
+    if(!nextBtn.disabled){ nextBtn.click(); }
+  }
+});
+
+/* ---------- on load ensure currency preview updated ---------- */
+setCurrencyPreview(countryEl.value);
+
+/* ---------- small improvement: clicking header brand returns to top ---------- */
+document.querySelector('.logo').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+
+/* ---------- debug helpers (remove for production) ---------- */
+console.log('PriceSense demo ready — selector live');
+</script>
+</body>
+</html>
